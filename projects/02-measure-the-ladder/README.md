@@ -17,10 +17,10 @@ together.
    on the next layer. These bonds hold the ladder together, and real ones are 2.8 to
    3.7 Å long, so this checks the layers are bonded, not just near each other.
 3. **Rise along the axis.** The part of each Cα step that points along the fibril's long
-   axis (the average direction of every stack). The fibril twists, so this is a little
+   axis, which is the average direction of every stack. The fibril twists, so this is a little
    shorter than the full step.
 
-NMR entries hold several models (10 for 2BEG). Every model is measured, not just the
+NMR entries hold several models, and 2BEG has 10. Every model is measured, not just the
 first. Loops and loose ends can drift apart, so each structure also reports its median
 and the share of residues that sit within 5.5 Å of their twin.
 

@@ -29,7 +29,7 @@ export function CoreChart({ rows }: { rows: Structure[] }) {
     <ChartFigure
       title="Which part of the peptide each fibril locks in place"
       legend={groupLegend}
-      caption="Amyloid-beta is 40 or 42 amino acids long. Pale bar: the residues built into the model. Solid bar: the residues every model places the same way (within 2 Å). Cryo-EM entries hold one model, so all of their bar is solid."
+      caption="Amyloid-beta is 40 or 42 amino acids long. Pale bar: the residues built into the model. Solid bar: the residues every model places the same way, within 2 Å. Cryo-EM entries hold one model, so all of their bar is solid."
       table={{
         head: ["Fibril", "In the model", "Well defined", "Of", "Molecules", "Stacks"],
         rows: rows.map((s) => [s.id, `${s.meet.first}–${s.meet.last}`, `${s.meet.wellFirst}–${s.meet.wellLast}`, s.meet.length, s.meet.molecules, s.meet.protofilaments]),
@@ -94,7 +94,7 @@ export function SequenceStrip({ s }: { s: Structure }) {
       </ol>
       <Legend
         items={[
-          { color: "var(--surface-2)", label: "Oily (water-avoiding)" },
+          { color: "var(--surface-2)", label: "Oily, avoids water" },
           { color: "var(--brain-mark)", label: "Negative charge" },
           { color: "var(--lab-mark)", label: "Positive charge" },
         ]}
@@ -505,7 +505,7 @@ export function FoldHeatmap({ rows }: { rows: Structure[] }) {
   return (
     <ChartFigure
       title="How alike the folds are"
-      caption="Each square compares two stacked layers from two fibrils, laid on top of each other as closely as they go: the stronger the colour, the closer the fold (lower RMSD of the Cα and Cβ atoms, in Å, over the residues both share). Hover or tap for the number."
+      caption="Each square compares two stacked layers from two fibrils, laid on top of each other as closely as they go: the stronger the colour, the closer the fold. Closeness is the RMSD of the Cα and Cβ atoms, in Å, over the residues both share. Hover or tap for the number."
       legend={
         <div className="flex items-center gap-2 text-xs text-ink-2">
           <span>Close</span>
@@ -607,7 +607,7 @@ export function MatchedChart({ rows }: { rows: Structure[] }) {
   return (
     <ChartFigure
       title="Matched pairs against mismatched pairs"
-      legend={<Legend items={[...GROUP_LEGEND, { color: "var(--ink-3)", label: "Mismatched pairs (the control)" }]} />}
+      legend={<Legend items={[...GROUP_LEGEND, { color: "var(--ink-3)", label: "Mismatched pairs, the control" }]} />}
       caption="Coloured dot: average distance between a residue and the same residue in the next layer. Grey dot: the average over every other pairing between those two layers. The gap is the signal."
       table={{
         head: ["Fibril", "Matched (Å)", "Mismatched (Å)", "H-bonds in register"],

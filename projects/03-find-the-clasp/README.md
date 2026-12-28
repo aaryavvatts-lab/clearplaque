@@ -4,8 +4,8 @@
 
 **Question:** what locks each fibril together?
 
-A salt bridge forms when a negatively charged side chain (aspartate D or glutamate E)
-sits next to a positively charged one (lysine K or arginine R). The 2005 model put a
+A salt bridge forms when a negatively charged side chain, aspartate D or glutamate E,
+sits next to a positively charged one, lysine K or arginine R. The 2005 model put a
 salt bridge between aspartate 23 and lysine 28 at the heart of the fibril. This project
 maps every salt bridge in every structure and asks which fibrils actually use that clasp.
 
@@ -13,9 +13,9 @@ maps every salt bridge in every structure and asks which fibrils actually use th
 
 1. Finds every acid–base pair within 4.0 Å, measured between the charged oxygens and
    nitrogens. The free ends of the peptide count too, when the true first or last residue
-   is in the file (using whichever end oxygens the file gives).
+   is in the file, using whichever end oxygens the file gives.
 2. Labels each bridge by where it reaches: **within** one molecule, to the **next** layer
-   up or down, **far** (two or more layers away), or **across** to the other stack.
+   up or down, **far**, meaning two or more layers away, or **across** to the other stack.
 3. Measures D23–K28 inside one molecule, and between layers one, two and three steps
    apart, in both directions.
 

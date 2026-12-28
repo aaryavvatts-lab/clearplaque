@@ -17,7 +17,7 @@ export default function Privacy() {
     >
       <h2>Who runs this site</h2>
       <p>
-        ClearPlaque (clearplaque.vercel.app) is a personal learning project by Aaryav Sharma. In this policy, &quot;I&quot;
+        ClearPlaque, at clearplaque.vercel.app, is a personal learning project by Aaryav Sharma. In this policy, &quot;I&quot;
         and &quot;me&quot; mean Aaryav Sharma.
       </p>
 
@@ -42,7 +42,7 @@ export default function Privacy() {
       <p>
         The site is hosted by Vercel Inc. Like any web host, Vercel&apos;s servers receive the technical details every browser
         sends when it asks for a page, such as your IP address, browser type and the page requested. Vercel uses this to deliver
-        the site and keep it secure, and may keep it in short-lived server logs. I don&apos;t use these logs to identify or
+        the site and keep it secure, and may keep it in short-lived server logs. I do not use these logs to identify or
         track visitors. Vercel&apos;s handling of this data is covered by the{" "}
         <a href="https://vercel.com/legal/privacy-policy">Vercel privacy policy</a>.
       </p>

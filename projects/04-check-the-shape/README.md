@@ -34,7 +34,7 @@ side and measures how alike they are.
   original post. Across all 10 models, 80% of residues do, and DSSP gives 84% on the
   same residues.
 - **2BEG is a U.** Two strands joined by a turn.
-- **The patient-brain Aβ42 folds (7Q4B and 7Q4M) are S-shaped.** Their nearest lab
+- **The patient-brain Aβ42 folds, 7Q4B and 7Q4M, are S-shaped.** Their nearest lab
   matches are the newer S-shaped lab fibrils: 7Q4M sits 3.7 Å from 5OQV, and 7Q4B sits
   4.7 Å from both 2MXU and 5KK3. By shared contacts, each one's closest lab match is
   5OQV. Both sit **more than 11 Å from 2BEG**.

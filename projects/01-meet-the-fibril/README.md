@@ -15,7 +15,7 @@ built into the model, which part the data pins down, and what that stretch is ma
    molecule within 3.5 Å of an O on another). Real neighbours share 12 to 41 of these;
    any other pair shares 3 at most, so the split is clean.
 3. Reports the residue range, checks the sequence against human Aβ, and counts the
-   water-avoiding (hydrophobic) residues: A, V, I, L, M, F, W and C.
+   water-avoiding, or hydrophobic, residues: A, V, I, L, M, F, W and C.
 4. For NMR entries, which hold several models, measures how far each residue's Cα moves
    from one model to the next. Residues that stay within 2 Å are **well defined**: every
    model puts them in the same place.
@@ -32,7 +32,7 @@ built into the model, which part the data pins down, and what that stretch is ma
 - In the NMR models the loose front end varies the most. 2NAO's first 13 residues splay
   apart between models by up to 10 Å; from residue 14 on, every model agrees. 2BEG is
   well defined over all 26 of its residues.
-- Most fibrils have **two stacks side by side** (protofilaments). 2M4J has three. 2BEG
+- Most fibrils have **two stacks side by side**, called protofilaments. 2M4J has three. 2BEG
   and 2MXU have one.
 - Every chain in every structure matches the human Aβ sequence. The one oddity: in 8EZE,
   model 7 is missing the last residue of chain D.

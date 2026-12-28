@@ -41,7 +41,6 @@ export function PlateExplorer({ structures, anchorId }: Props) {
                         type="button"
                         role="radio"
                         aria-checked={on}
-                        aria-label={`${x.id}, ${x.nickname}`}
                         onClick={() => setId(x.id)}
                         className="group flex flex-col items-center gap-1.5 rounded-2xl py-1.5 outline-offset-2"
                       >
@@ -49,11 +48,12 @@ export function PlateExplorer({ structures, anchorId }: Props) {
                           className="well relative grid aspect-square w-full max-w-16 place-items-center rounded-full transition-[background-color,box-shadow,transform] duration-300 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                           style={on ? { background: `var(--${g}-mark)`, boxShadow: `0 0 calc(var(--glow) * 22px) color-mix(in oklab, var(--${g}-mark) 70%, transparent), inset 0 2px 3px rgb(0 0 0 / .18)` } : undefined}
                         >
-                          <span className={`font-mono text-[10px] ${on ? "text-white" : "text-ink-3"}`}>
+                          <span className={`font-mono text-[10px] ${on ? "font-semibold text-[#04121f]" : "text-ink-3"}`}>
                             {ROW[g]}{i + 1}
                           </span>
                         </span>
                         <span className={`font-mono text-[11px] ${on ? "text-ink" : "text-ink-3"}`}>{x.id}</span>
+                        <span className="sr-only">, {x.nickname}</span>
                       </button>
                     );
                   })}

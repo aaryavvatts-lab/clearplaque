@@ -81,7 +81,7 @@ export default function Home() {
               <p className="text-ink-2">
                 The 2005 model is a U. The Aβ42 fibrils from patients&apos; brains are S-shaped, and once overlaid they sit{" "}
                 <strong className="num font-semibold text-ink">{fmt(Math.min(...brainRmsd), 1)} to {fmt(Math.max(...brainRmsd), 1)} Å</strong>{" "}
-                (RMSD) away from it. Their nearest matches are newer lab fibrils.
+                away from it, measured as RMSD. Their nearest matches are newer lab fibrils.
               </p>
               <div className="text-sm font-medium"><Link className="link" href="/projects/check-the-shape/">Project 4</Link></div>
             </li>
@@ -156,7 +156,7 @@ export default function Home() {
             <p>
               For years the best picture available was a fibril grown in a test tube. Electron microscopes can now solve
               fibrils pulled straight from patients&apos; brain tissue. These projects put the two side by side, with the
-              same measurements and the same code, so anyone can see where they agree and where they don&apos;t.
+              same measurements and the same code, so anyone can see where they agree and where they do not.
             </p>
             <p className="mt-6 text-base">
               <Link className="link font-medium" href="/about/">How this was done, and every source</Link>

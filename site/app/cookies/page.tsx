@@ -55,7 +55,7 @@ export default function Cookies() {
 
       <h2>How to remove it</h2>
       <p>
-        Clear this site&apos;s data in your browser settings (often under Privacy, or Site settings). The site will go back to
+        Clear this site&apos;s data in your browser settings, often under Privacy or Site settings. The site will go back to
         following your device&apos;s setting.
       </p>
 

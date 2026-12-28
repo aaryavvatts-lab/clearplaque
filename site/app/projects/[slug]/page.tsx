@@ -88,7 +88,7 @@ function content(slug: string): Content | null {
         stats: [
           { value: String(a.meet.molecules), label: "molecules in the 2005 model" },
           { value: `${a.meet.first}–${a.meet.last}`, label: `residues it covers, of ${a.meet.length}` },
-          { value: `${a.meet.hydrophobic} of ${a.meet.residues}`, label: "of those are oily (hydrophobic)" },
+          { value: `${a.meet.hydrophobic} of ${a.meet.residues}`, label: "of those are oily, or hydrophobic" },
         ],
         viewer: {
           mode: "layers",
@@ -112,7 +112,7 @@ function content(slug: string): Content | null {
           </>,
           <>
             <strong>Check what the data pins down.</strong> NMR files hold several models. A residue that sits in the same
-            place (within 2 Å) in every model is well defined. One that wanders from model to model is not.
+            place, within 2 Å, in every model is well defined. One that wanders from model to model is not.
           </>,
         ],
         results: (
@@ -164,7 +164,7 @@ function content(slug: string): Content | null {
             residue one layer up.
           </>,
           <>
-            <strong>Use every model.</strong> NMR files hold several models (ten for 2BEG). Each one is measured, and the
+            <strong>Use every model.</strong> NMR files hold several models, and 2BEG has ten. Each one is measured, and the
             spread between them is kept.
           </>,
           <>
@@ -225,8 +225,8 @@ function content(slug: string): Content | null {
         },
         steps: [
           <>
-            <strong>Find every salt bridge.</strong> A negatively charged side chain (aspartate or glutamate) within 4 Å of a
-            positive one (lysine or arginine). The two ends of the peptide carry a charge too, and count when the real end is
+            <strong>Find every salt bridge.</strong> A negative side chain, aspartate or glutamate, within 4 Å of a
+            positive one, lysine or arginine. The two ends of the peptide carry a charge too, and count when the real end is
             in the file.
           </>,
           <>
@@ -295,7 +295,7 @@ function content(slug: string): Content | null {
           </>,
           <>
             <strong>Compare the folds.</strong> Lay two stacked layers of each pair of fibrils on top of each other as closely
-            as they go, and measure how far apart the atoms still sit (RMSD). Using two layers keeps a fold from matching its
+            as they go, and measure how far apart the atoms still sit. This distance is called the RMSD. Using two layers keeps a fold from matching its
             own mirror image.
           </>,
         ],
@@ -333,7 +333,7 @@ function content(slug: string): Content | null {
     case "run-the-control":
       return {
         stats: [
-          { value: `${fmt(a.control.mismatched, 1)} Å`, label: `mismatched pairs in 2BEG (matched: ${fmt(a.control.matched)} Å)` },
+          { value: `${fmt(a.control.mismatched, 1)} Å`, label: `mismatched pairs in 2BEG, against ${fmt(a.control.matched)} Å matched` },
           {
             value: `${structures.filter((s) => s.control.verdict === "in register").length} of ${structures.length}`,
             label: "fibrils stacked in register",

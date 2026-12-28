@@ -23,7 +23,7 @@ export default function About() {
     >
       <h2>Who made this</h2>
       <p>
-        I&apos;m Aaryav Sharma. I built ClearPlaque to learn how protein structures are measured, and to see for myself whether
+        I am Aaryav Sharma. I built ClearPlaque to learn how protein structures are measured, and to see for myself whether
         the fibril model I kept running into matched what scientists have since found in real brain tissue. All the code,
         results and figures are open on <a href={REPO}>GitHub</a>, so anyone can check them or run them again.
       </p>
@@ -44,13 +44,13 @@ export default function About() {
 
       <h2>How the measurements work</h2>
       <p>
-        Every structure is downloaded from the RCSB Protein Data Bank and checked against a saved fingerprint (SHA-256), so the
+        Every structure is downloaded from the RCSB Protein Data Bank and checked against a saved SHA-256 fingerprint, so the
         same file goes in every time. The files are read with gemmi, and only the protein&apos;s heavy atoms are kept.
       </p>
       <ul>
         <li>
-          <strong>Layers</strong> are found from backbone contacts between molecules (a nitrogen within 3.5 Å of an oxygen),
-          not from the order chains are listed in a file. This matters for fibrils with two stacks side by side.
+          <strong>Layers</strong> are found from backbone contacts between molecules, meaning a nitrogen within 3.5 Å of an
+          oxygen, and not from the order chains are listed in a file. This matters for fibrils with two stacks side by side.
         </li>
         <li>
           <strong>Every model counts.</strong> NMR entries hold several models of the same fibril. Each one is measured, and

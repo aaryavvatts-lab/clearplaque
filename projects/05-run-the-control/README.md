@@ -14,8 +14,8 @@ ways.
 1. **Offset profile.** Pair residue *i* on one layer with residue *i + offset* on the
    next, for offsets −6 to +6, and take the median distance. In register means the
    lowest point sits at offset 0.
-2. **The original post's control.** Average the distance over every mismatched pair
-   (residue *i* with any residue *j* ≠ *i* on the next layer). Then compare that with the
+2. **The original post's control.** Average the distance over every mismatched pair,
+   meaning residue *i* with any residue *j* ≠ *i* on the next layer. Then compare that with the
    matched pairs.
 3. **Hydrogen-bond register.** Find every backbone hydrogen bond between layers (N to
    O under 3.5 Å, with the C=O pointing at the N), then read off the residue numbers.
@@ -35,7 +35,7 @@ ways.
 - One step out of register already costs 1.2 to 1.3 Å in model 1 of every fibril.
 
 The layers stack the same way everywhere. What changes between the lab and the brain is
-how each layer folds (Project 4) and what locks it (Project 3).
+how each layer folds, which is Project 4, and what locks it, which is Project 3.
 
 ## Run it
 

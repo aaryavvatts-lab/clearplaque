@@ -64,12 +64,12 @@ export default function Terms() {
 
       <h2>Fair use of the site</h2>
       <p>
-        Please don&apos;t try to break, overload or misuse the site, or use it for anything unlawful.
+        Please do not try to break, overload or misuse the site, or use it for anything unlawful.
       </p>
 
       <h2>Other sites</h2>
       <p>
-        Links to other sites are there for convenience. I don&apos;t control those sites and am not responsible for their
+        Links to other sites are there for convenience. I do not control those sites and am not responsible for their
         content or policies.
       </p>
 
