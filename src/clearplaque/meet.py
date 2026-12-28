@@ -54,11 +54,11 @@ def meet(fibril: Fibril, entry: Entry) -> dict:
         "peptide_length": entry.length,
         "missing_start": first - 1,
         "missing_end": entry.length - last,
-        "ordered_fraction": round(len(nums) / entry.length, 4),
+        "ordered_fraction": len(nums) / entry.length,
         "sequence": seq,
         "matches_reference_sequence": seq == reference,
         "identical_chains": not differences,
         "chain_differences": differences,
         "hydrophobic": hydrophobic,
-        "hydrophobic_fraction": round(hydrophobic / len(seq), 4),
+        "hydrophobic_fraction": hydrophobic / len(seq),
     }

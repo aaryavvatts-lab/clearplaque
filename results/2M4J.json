@@ -1,0 +1,3784 @@
+{
+ "entry": {
+  "pdb_id": "2M4J",
+  "group": "seeded",
+  "group_label": "Grown from patient-brain seeds",
+  "peptide": "Aβ40",
+  "nickname": "Brain-seeded Aβ40"
+ },
+ "metadata": {
+  "pdb_id": "2M4J",
+  "title": "40-residue beta-amyloid fibril derived from Alzheimer's disease brain",
+  "method": "SOLID-STATE NMR",
+  "resolution_angstrom": null,
+  "models_deposited": 20,
+  "chains_deposited": 9,
+  "released": "2013-09-25",
+  "citation": {
+   "title": "Molecular Structure of beta-Amyloid Fibrils in Alzheimer's Disease Brain Tissue.",
+   "authors": [
+    "Lu, J.X.",
+    "Qiang, W.",
+    "Yau, W.M.",
+    "Schwieters, C.D.",
+    "Meredith, S.C.",
+    "Tycko, R."
+   ],
+   "journal": "Cell",
+   "year": 2013,
+   "volume": "154",
+   "first_page": "1257",
+   "doi": "10.1016/j.cell.2013.08.035",
+   "pubmed": 24034249
+  }
+ },
+ "meet": {
+  "pdb_id": "2M4J",
+  "models": 20,
+  "molecules": 9,
+  "protofilaments": 3,
+  "layers_per_protofilament": [
+   3,
+   3,
+   3
+  ],
+  "stacks": [
+   [
+    "A",
+    "D",
+    "G"
+   ],
+   [
+    "B",
+    "E",
+    "H"
+   ],
+   [
+    "C",
+    "F",
+    "I"
+   ]
+  ],
+  "first_residue": 1,
+  "last_residue": 40,
+  "residues_per_molecule": 40,
+  "contiguous": true,
+  "peptide_length": 40,
+  "missing_start": 0,
+  "missing_end": 0,
+  "ordered_fraction": 1.0,
+  "sequence": "DAEFRHDSGYEVHHQKLVFFAEDVGSNKGAIIGLMVGGVV",
+  "matches_reference_sequence": true,
+  "identical_chains": true,
+  "chain_differences": [],
+  "hydrophobic": 17,
+  "hydrophobic_fraction": 0.425
+ },
+ "ladder": {
+  "pdb_id": "2M4J",
+  "model_1": {
+   "mean": 5.165,
+   "sd": 0.1096,
+   "median": 5.16523,
+   "min": 4.93652,
+   "max": 5.41731,
+   "n": 240,
+   "hbond_mean": 3.79226,
+   "hbond_sd": 0.69028,
+   "hbond_median": 3.70384,
+   "hbond_n": 234,
+   "hbond_fraction_under_3_5": 0.39744,
+   "in_ladder_fraction": 1.0,
+   "rise_mean": 5.16816,
+   "rise_sd": 0.01174
+  },
+  "pairs_model_1": [
+   {
+    "lower": "A",
+    "upper": "D",
+    "mean": 5.17019
+   },
+   {
+    "lower": "D",
+    "upper": "G",
+    "mean": 5.16743
+   },
+   {
+    "lower": "B",
+    "upper": "E",
+    "mean": 5.16211
+   },
+   {
+    "lower": "E",
+    "upper": "H",
+    "mean": 5.16225
+   },
+   {
+    "lower": "C",
+    "upper": "F",
+    "mean": 5.1675
+   },
+   {
+    "lower": "F",
+    "upper": "I",
+    "mean": 5.16052
+   }
+  ],
+  "profile": {
+   "1": 5.31101,
+   "2": 5.24191,
+   "3": 5.30426,
+   "4": 5.35098,
+   "5": 5.34189,
+   "6": 5.31193,
+   "7": 5.32491,
+   "8": 5.29418,
+   "9": 5.24813,
+   "10": 5.20776,
+   "11": 5.19434,
+   "12": 5.11217,
+   "13": 5.09605,
+   "14": 5.0895,
+   "15": 5.09303,
+   "16": 5.07096,
+   "17": 5.07012,
+   "18": 4.97911,
+   "19": 5.00583,
+   "20": 4.99601,
+   "21": 4.9429,
+   "22": 4.98632,
+   "23": 5.05293,
+   "24": 5.0604,
+   "25": 5.09543,
+   "26": 5.09901,
+   "27": 5.15078,
+   "28": 5.14307,
+   "29": 5.17353,
+   "30": 5.1345,
+   "31": 5.12859,
+   "32": 5.20553,
+   "33": 5.24478,
+   "34": 5.20372,
+   "35": 5.20537,
+   "36": 5.1906,
+   "37": 5.16236,
+   "38": 5.2179,
+   "39": 5.2732,
+   "40": 5.28501
+  },
+  "ensemble": {
+   "models": 20,
+   "mean_of_model_means": 5.11691,
+   "min_model_mean": 5.03989,
+   "max_model_mean": 5.25663,
+   "pooled": {
+    "mean": 5.11691,
+    "sd": 0.09424,
+    "median": 5.10593,
+    "min": 4.80269,
+    "max": 5.56291,
+    "n": 4800
+   },
+   "pooled_in_ladder_fraction": 0.99979,
+   "hbond_mean_of_model_means": 3.79152,
+   "rise_mean_of_model_means": 5.1169
+  },
+  "per_model": [
+   {
+    "mean": 5.165,
+    "sd": 0.1096,
+    "median": 5.16523,
+    "min": 4.93652,
+    "max": 5.41731,
+    "n": 240,
+    "hbond_mean": 3.79226,
+    "hbond_sd": 0.69028,
+    "hbond_median": 3.70384,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.39744,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.16816,
+    "rise_sd": 0.01174
+   },
+   {
+    "mean": 5.09775,
+    "sd": 0.06707,
+    "median": 5.10089,
+    "min": 4.9389,
+    "max": 5.26803,
+    "n": 240,
+    "hbond_mean": 3.71705,
+    "hbond_sd": 0.65961,
+    "hbond_median": 3.7075,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.46154,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.09835,
+    "rise_sd": 0.00484
+   },
+   {
+    "mean": 5.09928,
+    "sd": 0.06668,
+    "median": 5.1015,
+    "min": 4.94275,
+    "max": 5.26455,
+    "n": 240,
+    "hbond_mean": 3.71893,
+    "hbond_sd": 0.65977,
+    "hbond_median": 3.70876,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.46581,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.09964,
+    "rise_sd": 0.00352
+   },
+   {
+    "mean": 5.14459,
+    "sd": 0.08724,
+    "median": 5.15524,
+    "min": 4.94686,
+    "max": 5.3337,
+    "n": 240,
+    "hbond_mean": 3.75438,
+    "hbond_sd": 0.6402,
+    "hbond_median": 3.68796,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.41026,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.15545,
+    "rise_sd": 0.00694
+   },
+   {
+    "mean": 5.15678,
+    "sd": 0.08155,
+    "median": 5.16838,
+    "min": 4.96585,
+    "max": 5.33046,
+    "n": 240,
+    "hbond_mean": 3.78104,
+    "hbond_sd": 0.64185,
+    "hbond_median": 3.71708,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.39316,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.16466,
+    "rise_sd": 0.00354
+   },
+   {
+    "mean": 5.14955,
+    "sd": 0.09014,
+    "median": 5.15877,
+    "min": 4.94938,
+    "max": 5.3528,
+    "n": 240,
+    "hbond_mean": 3.72493,
+    "hbond_sd": 0.62537,
+    "hbond_median": 3.66187,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.44872,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.15671,
+    "rise_sd": 0.00695
+   },
+   {
+    "mean": 5.14625,
+    "sd": 0.08775,
+    "median": 5.15396,
+    "min": 4.95326,
+    "max": 5.345,
+    "n": 240,
+    "hbond_mean": 3.72235,
+    "hbond_sd": 0.62362,
+    "hbond_median": 3.6624,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.43162,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.15305,
+    "rise_sd": 0.00485
+   },
+   {
+    "mean": 5.03989,
+    "sd": 0.05829,
+    "median": 5.04186,
+    "min": 4.90265,
+    "max": 5.20521,
+    "n": 240,
+    "hbond_mean": 3.72011,
+    "hbond_sd": 0.68282,
+    "hbond_median": 3.61003,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.42735,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.04278,
+    "rise_sd": 0.00524
+   },
+   {
+    "mean": 5.07735,
+    "sd": 0.1056,
+    "median": 5.06457,
+    "min": 4.89725,
+    "max": 5.31916,
+    "n": 240,
+    "hbond_mean": 3.76708,
+    "hbond_sd": 0.70754,
+    "hbond_median": 3.67677,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.41026,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.06738,
+    "rise_sd": 0.00973
+   },
+   {
+    "mean": 5.05291,
+    "sd": 0.0565,
+    "median": 5.05783,
+    "min": 4.94212,
+    "max": 5.20992,
+    "n": 240,
+    "hbond_mean": 3.71479,
+    "hbond_sd": 0.69092,
+    "hbond_median": 3.65221,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.4359,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.05869,
+    "rise_sd": 0.00337
+   },
+   {
+    "mean": 5.05059,
+    "sd": 0.05368,
+    "median": 5.05717,
+    "min": 4.93973,
+    "max": 5.20648,
+    "n": 240,
+    "hbond_mean": 3.71483,
+    "hbond_sd": 0.68948,
+    "hbond_median": 3.63179,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.4359,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.05537,
+    "rise_sd": 0.00435
+   },
+   {
+    "mean": 5.17143,
+    "sd": 0.08267,
+    "median": 5.18736,
+    "min": 4.97166,
+    "max": 5.3371,
+    "n": 240,
+    "hbond_mean": 3.78927,
+    "hbond_sd": 0.63002,
+    "hbond_median": 3.74544,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.34188,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.18622,
+    "rise_sd": 0.00624
+   },
+   {
+    "mean": 5.13101,
+    "sd": 0.11775,
+    "median": 5.13542,
+    "min": 4.95848,
+    "max": 5.39478,
+    "n": 240,
+    "hbond_mean": 3.82179,
+    "hbond_sd": 0.77538,
+    "hbond_median": 3.61148,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.47009,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.13356,
+    "rise_sd": 0.01295
+   },
+   {
+    "mean": 5.07925,
+    "sd": 0.04128,
+    "median": 5.08029,
+    "min": 4.95473,
+    "max": 5.21125,
+    "n": 240,
+    "hbond_mean": 3.81858,
+    "hbond_sd": 0.69256,
+    "hbond_median": 3.78372,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.37607,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.07651,
+    "rise_sd": 0.00272
+   },
+   {
+    "mean": 5.09608,
+    "sd": 0.04377,
+    "median": 5.09823,
+    "min": 4.9714,
+    "max": 5.22487,
+    "n": 240,
+    "hbond_mean": 3.83172,
+    "hbond_sd": 0.70342,
+    "hbond_median": 3.81291,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.38034,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.09705,
+    "rise_sd": 0.00587
+   },
+   {
+    "mean": 5.09918,
+    "sd": 0.09004,
+    "median": 5.09507,
+    "min": 4.95496,
+    "max": 5.322,
+    "n": 240,
+    "hbond_mean": 3.82858,
+    "hbond_sd": 0.78337,
+    "hbond_median": 3.66835,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.42308,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.09538,
+    "rise_sd": 0.0043
+   },
+   {
+    "mean": 5.12694,
+    "sd": 0.07584,
+    "median": 5.10874,
+    "min": 4.97871,
+    "max": 5.36322,
+    "n": 240,
+    "hbond_mean": 3.88239,
+    "hbond_sd": 0.75047,
+    "hbond_median": 3.79053,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.38889,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.10783,
+    "rise_sd": 0.00472
+   },
+   {
+    "mean": 5.12076,
+    "sd": 0.04781,
+    "median": 5.11002,
+    "min": 5.00692,
+    "max": 5.28595,
+    "n": 240,
+    "hbond_mean": 3.84546,
+    "hbond_sd": 0.70739,
+    "hbond_median": 3.69329,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.37179,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.10161,
+    "rise_sd": 0.00618
+   },
+   {
+    "mean": 5.07688,
+    "sd": 0.09491,
+    "median": 5.06894,
+    "min": 4.80269,
+    "max": 5.31914,
+    "n": 240,
+    "hbond_mean": 3.74694,
+    "hbond_sd": 0.76832,
+    "hbond_median": 3.43298,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.51282,
+    "in_ladder_fraction": 1.0,
+    "rise_mean": 5.06472,
+    "rise_sd": 0.01226
+   },
+   {
+    "mean": 5.25663,
+    "sd": 0.08158,
+    "median": 5.2559,
+    "min": 5.032,
+    "max": 5.56291,
+    "n": 240,
+    "hbond_mean": 4.13788,
+    "hbond_sd": 0.88438,
+    "hbond_median": 4.3609,
+    "hbond_n": 234,
+    "hbond_fraction_under_3_5": 0.36752,
+    "in_ladder_fraction": 0.99583,
+    "rise_mean": 5.25487,
+    "rise_sd": 0.008
+   }
+  ]
+ },
+ "clasp": {
+  "pdb_id": "2M4J",
+  "cutoff": 4.0,
+  "per_model_by_relation": {
+   "within": 12.6,
+   "next": 10.8,
+   "far": 0.15,
+   "across": 3.3
+  },
+  "bridge_types": [
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "mean_per_model": 8.55,
+    "models_with_it": 19,
+    "share": 0.95,
+    "median_distance": 2.60488
+   },
+   {
+    "kind": "D1–D1 start",
+    "relation": "next",
+    "mean_per_model": 6.0,
+    "models_with_it": 20,
+    "share": 1.0,
+    "median_distance": 3.18164
+   },
+   {
+    "kind": "E3–R5",
+    "relation": "next",
+    "mean_per_model": 4.2,
+    "models_with_it": 14,
+    "share": 0.7,
+    "median_distance": 2.79442
+   },
+   {
+    "kind": "E3–R5",
+    "relation": "within",
+    "mean_per_model": 3.6,
+    "models_with_it": 8,
+    "share": 0.4,
+    "median_distance": 2.59103
+   },
+   {
+    "kind": "E22–R5",
+    "relation": "across",
+    "mean_per_model": 3.3,
+    "models_with_it": 6,
+    "share": null,
+    "median_distance": 3.44803
+   },
+   {
+    "kind": "D7–R5",
+    "relation": "within",
+    "mean_per_model": 0.45,
+    "models_with_it": 1,
+    "share": 0.05,
+    "median_distance": 2.97096
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "next",
+    "mean_per_model": 0.3,
+    "models_with_it": 1,
+    "share": 0.05,
+    "median_distance": 3.46
+   },
+   {
+    "kind": "D7–R5",
+    "relation": "next",
+    "mean_per_model": 0.3,
+    "models_with_it": 1,
+    "share": 0.05,
+    "median_distance": 2.65729
+   },
+   {
+    "kind": "D7–R5",
+    "relation": "far",
+    "mean_per_model": 0.15,
+    "models_with_it": 1,
+    "share": null,
+    "median_distance": 2.4796
+   }
+  ],
+  "d23_k28": {
+   "model_1": {
+    "same_molecule": [
+     2.55938,
+     2.56189,
+     2.56507,
+     2.56289,
+     2.57658,
+     2.56842,
+     2.56104,
+     2.5638,
+     2.56283
+    ],
+    "d23_below_k28_above": [
+     5.5029,
+     5.46384,
+     5.50034,
+     5.44666,
+     5.49331,
+     5.4539
+    ],
+    "d23_above_k28_below": [
+     5.87779,
+     5.89594,
+     5.89507,
+     5.91089,
+     5.87669,
+     5.90776
+    ]
+   },
+   "median": {
+    "same_molecule": 2.63858,
+    "d23_below_k28_above": 5.5007,
+    "d23_above_k28_below": 5.85854
+   },
+   "share_under_cutoff": {
+    "same_molecule": 0.95,
+    "d23_below_k28_above": 0.0,
+    "d23_above_k28_below": 0.05
+   }
+  },
+  "model_1_bridges": [
+   {
+    "kind": "D1–D1 start",
+    "relation": "next",
+    "acid_chain": "A",
+    "base_chain": "D",
+    "distance": 2.78611,
+    "layer_step": 1
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "A",
+    "base_chain": "A",
+    "distance": 2.55938,
+    "layer_step": 0
+   },
+   {
+    "kind": "D1–D1 start",
+    "relation": "next",
+    "acid_chain": "B",
+    "base_chain": "E",
+    "distance": 2.78485,
+    "layer_step": 1
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "B",
+    "base_chain": "B",
+    "distance": 2.56289,
+    "layer_step": 0
+   },
+   {
+    "kind": "D1–D1 start",
+    "relation": "next",
+    "acid_chain": "C",
+    "base_chain": "F",
+    "distance": 2.79132,
+    "layer_step": 1
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "C",
+    "base_chain": "C",
+    "distance": 2.56104,
+    "layer_step": 0
+   },
+   {
+    "kind": "D1–D1 start",
+    "relation": "next",
+    "acid_chain": "D",
+    "base_chain": "G",
+    "distance": 2.74963,
+    "layer_step": 1
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "D",
+    "base_chain": "D",
+    "distance": 2.56189,
+    "layer_step": 0
+   },
+   {
+    "kind": "D1–D1 start",
+    "relation": "next",
+    "acid_chain": "E",
+    "base_chain": "H",
+    "distance": 2.75808,
+    "layer_step": 1
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "E",
+    "base_chain": "E",
+    "distance": 2.57658,
+    "layer_step": 0
+   },
+   {
+    "kind": "D1–D1 start",
+    "relation": "next",
+    "acid_chain": "F",
+    "base_chain": "I",
+    "distance": 2.75542,
+    "layer_step": 1
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "F",
+    "base_chain": "F",
+    "distance": 2.5638,
+    "layer_step": 0
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "G",
+    "base_chain": "G",
+    "distance": 2.56507,
+    "layer_step": 0
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "H",
+    "base_chain": "H",
+    "distance": 2.56842,
+    "layer_step": 0
+   },
+   {
+    "kind": "D23–K28",
+    "relation": "within",
+    "acid_chain": "I",
+    "base_chain": "I",
+    "distance": 2.56283,
+    "layer_step": 0
+   }
+  ]
+ },
+ "shape": {
+  "pdb_id": "2M4J",
+  "middle_chain": "D",
+  "middle_chain_beta": 30,
+  "middle_chain_angles": 38,
+  "ramachandran_model_1": [
+   {
+    "chain": "A",
+    "residue": 2,
+    "phi": -76.93,
+    "psi": 129.37
+   },
+   {
+    "chain": "A",
+    "residue": 3,
+    "phi": -119.56,
+    "psi": 107.39
+   },
+   {
+    "chain": "A",
+    "residue": 4,
+    "phi": -72.88,
+    "psi": 172.41
+   },
+   {
+    "chain": "A",
+    "residue": 5,
+    "phi": -68.87,
+    "psi": 133.01
+   },
+   {
+    "chain": "A",
+    "residue": 6,
+    "phi": -98.71,
+    "psi": 127.77
+   },
+   {
+    "chain": "A",
+    "residue": 7,
+    "phi": -72.68,
+    "psi": 139.89
+   },
+   {
+    "chain": "A",
+    "residue": 8,
+    "phi": -163.24,
+    "psi": -168.91
+   },
+   {
+    "chain": "A",
+    "residue": 9,
+    "phi": 105.03,
+    "psi": 44.39
+   },
+   {
+    "chain": "A",
+    "residue": 10,
+    "phi": -64.11,
+    "psi": 132.79
+   },
+   {
+    "chain": "A",
+    "residue": 11,
+    "phi": -90.98,
+    "psi": 152.34
+   },
+   {
+    "chain": "A",
+    "residue": 12,
+    "phi": -152.98,
+    "psi": 128.07
+   },
+   {
+    "chain": "A",
+    "residue": 13,
+    "phi": -135.25,
+    "psi": 147.4
+   },
+   {
+    "chain": "A",
+    "residue": 14,
+    "phi": -164.53,
+    "psi": 97.39
+   },
+   {
+    "chain": "A",
+    "residue": 15,
+    "phi": -102.15,
+    "psi": -174.12
+   },
+   {
+    "chain": "A",
+    "residue": 16,
+    "phi": -169.77,
+    "psi": 95.68
+   },
+   {
+    "chain": "A",
+    "residue": 17,
+    "phi": -123.69,
+    "psi": 157.04
+   },
+   {
+    "chain": "A",
+    "residue": 18,
+    "phi": -111.92,
+    "psi": 127.11
+   },
+   {
+    "chain": "A",
+    "residue": 19,
+    "phi": -126.91,
+    "psi": 123.05
+   },
+   {
+    "chain": "A",
+    "residue": 20,
+    "phi": 53.45,
+    "psi": 74.83
+   },
+   {
+    "chain": "A",
+    "residue": 21,
+    "phi": -79.94,
+    "psi": -77.77
+   },
+   {
+    "chain": "A",
+    "residue": 22,
+    "phi": -113.96,
+    "psi": 100.79
+   },
+   {
+    "chain": "A",
+    "residue": 23,
+    "phi": -158.53,
+    "psi": 140.26
+   },
+   {
+    "chain": "A",
+    "residue": 24,
+    "phi": -59.72,
+    "psi": 163.58
+   },
+   {
+    "chain": "A",
+    "residue": 25,
+    "phi": -117.87,
+    "psi": 47.52
+   },
+   {
+    "chain": "A",
+    "residue": 26,
+    "phi": -61.19,
+    "psi": -168.01
+   },
+   {
+    "chain": "A",
+    "residue": 27,
+    "phi": -70.59,
+    "psi": 80.7
+   },
+   {
+    "chain": "A",
+    "residue": 28,
+    "phi": -78.03,
+    "psi": 143.91
+   },
+   {
+    "chain": "A",
+    "residue": 29,
+    "phi": -63.81,
+    "psi": -167.27
+   },
+   {
+    "chain": "A",
+    "residue": 30,
+    "phi": -99.83,
+    "psi": 114.68
+   },
+   {
+    "chain": "A",
+    "residue": 31,
+    "phi": -98.45,
+    "psi": 135.83
+   },
+   {
+    "chain": "A",
+    "residue": 32,
+    "phi": -152.44,
+    "psi": -176.53
+   },
+   {
+    "chain": "A",
+    "residue": 33,
+    "phi": 63.35,
+    "psi": 4.85
+   },
+   {
+    "chain": "A",
+    "residue": 34,
+    "phi": -75.07,
+    "psi": 126.58
+   },
+   {
+    "chain": "A",
+    "residue": 35,
+    "phi": -163.05,
+    "psi": 150.33
+   },
+   {
+    "chain": "A",
+    "residue": 36,
+    "phi": -155.78,
+    "psi": 165.58
+   },
+   {
+    "chain": "A",
+    "residue": 37,
+    "phi": 55.92,
+    "psi": 66.9
+   },
+   {
+    "chain": "A",
+    "residue": 38,
+    "phi": 143.78,
+    "psi": -173.12
+   },
+   {
+    "chain": "A",
+    "residue": 39,
+    "phi": -125.55,
+    "psi": 157.51
+   },
+   {
+    "chain": "B",
+    "residue": 2,
+    "phi": -76.44,
+    "psi": 128.66
+   },
+   {
+    "chain": "B",
+    "residue": 3,
+    "phi": -118.76,
+    "psi": 107.2
+   },
+   {
+    "chain": "B",
+    "residue": 4,
+    "phi": -72.51,
+    "psi": 172.74
+   },
+   {
+    "chain": "B",
+    "residue": 5,
+    "phi": -69.06,
+    "psi": 132.16
+   },
+   {
+    "chain": "B",
+    "residue": 6,
+    "phi": -97.95,
+    "psi": 127.68
+   },
+   {
+    "chain": "B",
+    "residue": 7,
+    "phi": -72.93,
+    "psi": 139.53
+   },
+   {
+    "chain": "B",
+    "residue": 8,
+    "phi": -162.56,
+    "psi": -168.51
+   },
+   {
+    "chain": "B",
+    "residue": 9,
+    "phi": 104.63,
+    "psi": 45.06
+   },
+   {
+    "chain": "B",
+    "residue": 10,
+    "phi": -64.79,
+    "psi": 132.95
+   },
+   {
+    "chain": "B",
+    "residue": 11,
+    "phi": -91.07,
+    "psi": 152.39
+   },
+   {
+    "chain": "B",
+    "residue": 12,
+    "phi": -153.06,
+    "psi": 128.32
+   },
+   {
+    "chain": "B",
+    "residue": 13,
+    "phi": -135.71,
+    "psi": 147.42
+   },
+   {
+    "chain": "B",
+    "residue": 14,
+    "phi": -164.65,
+    "psi": 97.33
+   },
+   {
+    "chain": "B",
+    "residue": 15,
+    "phi": -101.87,
+    "psi": -173.68
+   },
+   {
+    "chain": "B",
+    "residue": 16,
+    "phi": -170.22,
+    "psi": 95.63
+   },
+   {
+    "chain": "B",
+    "residue": 17,
+    "phi": -123.71,
+    "psi": 157.05
+   },
+   {
+    "chain": "B",
+    "residue": 18,
+    "phi": -112.31,
+    "psi": 127.29
+   },
+   {
+    "chain": "B",
+    "residue": 19,
+    "phi": -127.33,
+    "psi": 122.86
+   },
+   {
+    "chain": "B",
+    "residue": 20,
+    "phi": 53.1,
+    "psi": 74.79
+   },
+   {
+    "chain": "B",
+    "residue": 21,
+    "phi": -79.98,
+    "psi": -78.01
+   },
+   {
+    "chain": "B",
+    "residue": 22,
+    "phi": -113.66,
+    "psi": 100.88
+   },
+   {
+    "chain": "B",
+    "residue": 23,
+    "phi": -158.55,
+    "psi": 140.88
+   },
+   {
+    "chain": "B",
+    "residue": 24,
+    "phi": -60.13,
+    "psi": 163.81
+   },
+   {
+    "chain": "B",
+    "residue": 25,
+    "phi": -117.9,
+    "psi": 47.53
+   },
+   {
+    "chain": "B",
+    "residue": 26,
+    "phi": -61.18,
+    "psi": -167.74
+   },
+   {
+    "chain": "B",
+    "residue": 27,
+    "phi": -71.1,
+    "psi": 80.73
+   },
+   {
+    "chain": "B",
+    "residue": 28,
+    "phi": -78.01,
+    "psi": 143.92
+   },
+   {
+    "chain": "B",
+    "residue": 29,
+    "phi": -63.71,
+    "psi": -166.7
+   },
+   {
+    "chain": "B",
+    "residue": 30,
+    "phi": -100.4,
+    "psi": 114.55
+   },
+   {
+    "chain": "B",
+    "residue": 31,
+    "phi": -98.26,
+    "psi": 135.39
+   },
+   {
+    "chain": "B",
+    "residue": 32,
+    "phi": -151.73,
+    "psi": -176.51
+   },
+   {
+    "chain": "B",
+    "residue": 33,
+    "phi": 63.37,
+    "psi": 4.73
+   },
+   {
+    "chain": "B",
+    "residue": 34,
+    "phi": -74.95,
+    "psi": 126.69
+   },
+   {
+    "chain": "B",
+    "residue": 35,
+    "phi": -163.04,
+    "psi": 150.17
+   },
+   {
+    "chain": "B",
+    "residue": 36,
+    "phi": -155.8,
+    "psi": 165.26
+   },
+   {
+    "chain": "B",
+    "residue": 37,
+    "phi": 56.09,
+    "psi": 67.16
+   },
+   {
+    "chain": "B",
+    "residue": 38,
+    "phi": 143.54,
+    "psi": -172.57
+   },
+   {
+    "chain": "B",
+    "residue": 39,
+    "phi": -126.12,
+    "psi": 157.42
+   },
+   {
+    "chain": "C",
+    "residue": 2,
+    "phi": -76.92,
+    "psi": 128.75
+   },
+   {
+    "chain": "C",
+    "residue": 3,
+    "phi": -119.03,
+    "psi": 107.27
+   },
+   {
+    "chain": "C",
+    "residue": 4,
+    "phi": -72.63,
+    "psi": 172.94
+   },
+   {
+    "chain": "C",
+    "residue": 5,
+    "phi": -69.28,
+    "psi": 131.91
+   },
+   {
+    "chain": "C",
+    "residue": 6,
+    "phi": -97.79,
+    "psi": 128.16
+   },
+   {
+    "chain": "C",
+    "residue": 7,
+    "phi": -73.33,
+    "psi": 139.77
+   },
+   {
+    "chain": "C",
+    "residue": 8,
+    "phi": -162.99,
+    "psi": -168.71
+   },
+   {
+    "chain": "C",
+    "residue": 9,
+    "phi": 104.92,
+    "psi": 44.25
+   },
+   {
+    "chain": "C",
+    "residue": 10,
+    "phi": -64.21,
+    "psi": 133.29
+   },
+   {
+    "chain": "C",
+    "residue": 11,
+    "phi": -91.4,
+    "psi": 152.28
+   },
+   {
+    "chain": "C",
+    "residue": 12,
+    "phi": -152.83,
+    "psi": 128.15
+   },
+   {
+    "chain": "C",
+    "residue": 13,
+    "phi": -135.43,
+    "psi": 147.69
+   },
+   {
+    "chain": "C",
+    "residue": 14,
+    "phi": -164.85,
+    "psi": 97.31
+   },
+   {
+    "chain": "C",
+    "residue": 15,
+    "phi": -102.05,
+    "psi": -173.85
+   },
+   {
+    "chain": "C",
+    "residue": 16,
+    "phi": -170.06,
+    "psi": 95.81
+   },
+   {
+    "chain": "C",
+    "residue": 17,
+    "phi": -123.73,
+    "psi": 157.17
+   },
+   {
+    "chain": "C",
+    "residue": 18,
+    "phi": -112.32,
+    "psi": 127.63
+   },
+   {
+    "chain": "C",
+    "residue": 19,
+    "phi": -127.58,
+    "psi": 122.77
+   },
+   {
+    "chain": "C",
+    "residue": 20,
+    "phi": 53.28,
+    "psi": 74.77
+   },
+   {
+    "chain": "C",
+    "residue": 21,
+    "phi": -79.96,
+    "psi": -78.23
+   },
+   {
+    "chain": "C",
+    "residue": 22,
+    "phi": -113.58,
+    "psi": 100.66
+   },
+   {
+    "chain": "C",
+    "residue": 23,
+    "phi": -158.29,
+    "psi": 140.41
+   },
+   {
+    "chain": "C",
+    "residue": 24,
+    "phi": -59.88,
+    "psi": 163.51
+   },
+   {
+    "chain": "C",
+    "residue": 25,
+    "phi": -117.79,
+    "psi": 47.94
+   },
+   {
+    "chain": "C",
+    "residue": 26,
+    "phi": -61.59,
+    "psi": -168.18
+   },
+   {
+    "chain": "C",
+    "residue": 27,
+    "phi": -70.51,
+    "psi": 80.99
+   },
+   {
+    "chain": "C",
+    "residue": 28,
+    "phi": -78.3,
+    "psi": 143.76
+   },
+   {
+    "chain": "C",
+    "residue": 29,
+    "phi": -63.45,
+    "psi": -167.34
+   },
+   {
+    "chain": "C",
+    "residue": 30,
+    "phi": -99.86,
+    "psi": 113.97
+   },
+   {
+    "chain": "C",
+    "residue": 31,
+    "phi": -97.88,
+    "psi": 135.57
+   },
+   {
+    "chain": "C",
+    "residue": 32,
+    "phi": -152.01,
+    "psi": -176.42
+   },
+   {
+    "chain": "C",
+    "residue": 33,
+    "phi": 63.45,
+    "psi": 4.52
+   },
+   {
+    "chain": "C",
+    "residue": 34,
+    "phi": -74.75,
+    "psi": 126.34
+   },
+   {
+    "chain": "C",
+    "residue": 35,
+    "phi": -162.57,
+    "psi": 150.36
+   },
+   {
+    "chain": "C",
+    "residue": 36,
+    "phi": -156.09,
+    "psi": 165.22
+   },
+   {
+    "chain": "C",
+    "residue": 37,
+    "phi": 56.14,
+    "psi": 66.74
+   },
+   {
+    "chain": "C",
+    "residue": 38,
+    "phi": 143.84,
+    "psi": -172.47
+   },
+   {
+    "chain": "C",
+    "residue": 39,
+    "phi": -126.21,
+    "psi": 157.66
+   },
+   {
+    "chain": "D",
+    "residue": 2,
+    "phi": -77.28,
+    "psi": 129.8
+   },
+   {
+    "chain": "D",
+    "residue": 3,
+    "phi": -119.6,
+    "psi": 110.66
+   },
+   {
+    "chain": "D",
+    "residue": 4,
+    "phi": -77.33,
+    "psi": 166.98
+   },
+   {
+    "chain": "D",
+    "residue": 5,
+    "phi": -77.63,
+    "psi": 134.01
+   },
+   {
+    "chain": "D",
+    "residue": 6,
+    "phi": -95.14,
+    "psi": 130.81
+   },
+   {
+    "chain": "D",
+    "residue": 7,
+    "phi": -66.29,
+    "psi": 125.44
+   },
+   {
+    "chain": "D",
+    "residue": 8,
+    "phi": -153.35,
+    "psi": -167.15
+   },
+   {
+    "chain": "D",
+    "residue": 9,
+    "phi": 104.78,
+    "psi": 47.15
+   },
+   {
+    "chain": "D",
+    "residue": 10,
+    "phi": -60.79,
+    "psi": 131.66
+   },
+   {
+    "chain": "D",
+    "residue": 11,
+    "phi": -88.6,
+    "psi": 150.95
+   },
+   {
+    "chain": "D",
+    "residue": 12,
+    "phi": -149.5,
+    "psi": 129.9
+   },
+   {
+    "chain": "D",
+    "residue": 13,
+    "phi": -129.96,
+    "psi": 150.69
+   },
+   {
+    "chain": "D",
+    "residue": 14,
+    "phi": -165.04,
+    "psi": 104.37
+   },
+   {
+    "chain": "D",
+    "residue": 15,
+    "phi": -105.48,
+    "psi": -176.17
+   },
+   {
+    "chain": "D",
+    "residue": 16,
+    "phi": -166.03,
+    "psi": 104.59
+   },
+   {
+    "chain": "D",
+    "residue": 17,
+    "phi": -130.87,
+    "psi": 153.86
+   },
+   {
+    "chain": "D",
+    "residue": 18,
+    "phi": -101.29,
+    "psi": 131.79
+   },
+   {
+    "chain": "D",
+    "residue": 19,
+    "phi": -130.45,
+    "psi": 126.3
+   },
+   {
+    "chain": "D",
+    "residue": 20,
+    "phi": 55.65,
+    "psi": 71.69
+   },
+   {
+    "chain": "D",
+    "residue": 21,
+    "phi": -81.92,
+    "psi": -73.03
+   },
+   {
+    "chain": "D",
+    "residue": 22,
+    "phi": -117.0,
+    "psi": 104.62
+   },
+   {
+    "chain": "D",
+    "residue": 23,
+    "phi": -152.06,
+    "psi": 140.43
+   },
+   {
+    "chain": "D",
+    "residue": 24,
+    "phi": -62.53,
+    "psi": 165.93
+   },
+   {
+    "chain": "D",
+    "residue": 25,
+    "phi": -116.92,
+    "psi": 51.15
+   },
+   {
+    "chain": "D",
+    "residue": 26,
+    "phi": -57.72,
+    "psi": -170.71
+   },
+   {
+    "chain": "D",
+    "residue": 27,
+    "phi": -72.73,
+    "psi": 86.62
+   },
+   {
+    "chain": "D",
+    "residue": 28,
+    "phi": -83.27,
+    "psi": 146.21
+   },
+   {
+    "chain": "D",
+    "residue": 29,
+    "phi": -62.8,
+    "psi": -164.98
+   },
+   {
+    "chain": "D",
+    "residue": 30,
+    "phi": -102.38,
+    "psi": 116.13
+   },
+   {
+    "chain": "D",
+    "residue": 31,
+    "phi": -102.68,
+    "psi": 142.59
+   },
+   {
+    "chain": "D",
+    "residue": 32,
+    "phi": -158.25,
+    "psi": -177.39
+   },
+   {
+    "chain": "D",
+    "residue": 33,
+    "phi": 64.32,
+    "psi": 4.64
+   },
+   {
+    "chain": "D",
+    "residue": 34,
+    "phi": -77.52,
+    "psi": 133.39
+   },
+   {
+    "chain": "D",
+    "residue": 35,
+    "phi": -158.3,
+    "psi": 161.48
+   },
+   {
+    "chain": "D",
+    "residue": 36,
+    "phi": -164.63,
+    "psi": 164.36
+   },
+   {
+    "chain": "D",
+    "residue": 37,
+    "phi": 60.18,
+    "psi": 64.05
+   },
+   {
+    "chain": "D",
+    "residue": 38,
+    "phi": 140.68,
+    "psi": -171.27
+   },
+   {
+    "chain": "D",
+    "residue": 39,
+    "phi": -128.37,
+    "psi": 154.81
+   },
+   {
+    "chain": "E",
+    "residue": 2,
+    "phi": -77.18,
+    "psi": 128.23
+   },
+   {
+    "chain": "E",
+    "residue": 3,
+    "phi": -117.45,
+    "psi": 106.66
+   },
+   {
+    "chain": "E",
+    "residue": 4,
+    "phi": -70.46,
+    "psi": 172.61
+   },
+   {
+    "chain": "E",
+    "residue": 5,
+    "phi": -68.94,
+    "psi": 131.89
+   },
+   {
+    "chain": "E",
+    "residue": 6,
+    "phi": -97.66,
+    "psi": 129.03
+   },
+   {
+    "chain": "E",
+    "residue": 7,
+    "phi": -74.42,
+    "psi": 139.91
+   },
+   {
+    "chain": "E",
+    "residue": 8,
+    "phi": -163.68,
+    "psi": -168.25
+   },
+   {
+    "chain": "E",
+    "residue": 9,
+    "phi": 105.57,
+    "psi": 44.84
+   },
+   {
+    "chain": "E",
+    "residue": 10,
+    "phi": -63.84,
+    "psi": 133.45
+   },
+   {
+    "chain": "E",
+    "residue": 11,
+    "phi": -90.73,
+    "psi": 152.39
+   },
+   {
+    "chain": "E",
+    "residue": 12,
+    "phi": -154.09,
+    "psi": 127.44
+   },
+   {
+    "chain": "E",
+    "residue": 13,
+    "phi": -135.74,
+    "psi": 146.38
+   },
+   {
+    "chain": "E",
+    "residue": 14,
+    "phi": -164.32,
+    "psi": 97.15
+   },
+   {
+    "chain": "E",
+    "residue": 15,
+    "phi": -101.4,
+    "psi": -173.83
+   },
+   {
+    "chain": "E",
+    "residue": 16,
+    "phi": -169.77,
+    "psi": 94.67
+   },
+   {
+    "chain": "E",
+    "residue": 17,
+    "phi": -122.4,
+    "psi": 156.72
+   },
+   {
+    "chain": "E",
+    "residue": 18,
+    "phi": -113.88,
+    "psi": 124.36
+   },
+   {
+    "chain": "E",
+    "residue": 19,
+    "phi": -124.83,
+    "psi": 121.97
+   },
+   {
+    "chain": "E",
+    "residue": 20,
+    "phi": 54.47,
+    "psi": 73.57
+   },
+   {
+    "chain": "E",
+    "residue": 21,
+    "phi": -78.27,
+    "psi": -78.46
+   },
+   {
+    "chain": "E",
+    "residue": 22,
+    "phi": -113.02,
+    "psi": 101.56
+   },
+   {
+    "chain": "E",
+    "residue": 23,
+    "phi": -158.15,
+    "psi": 140.58
+   },
+   {
+    "chain": "E",
+    "residue": 24,
+    "phi": -58.7,
+    "psi": 168.46
+   },
+   {
+    "chain": "E",
+    "residue": 25,
+    "phi": -122.57,
+    "psi": 47.68
+   },
+   {
+    "chain": "E",
+    "residue": 26,
+    "phi": -61.81,
+    "psi": -167.48
+   },
+   {
+    "chain": "E",
+    "residue": 27,
+    "phi": -70.68,
+    "psi": 77.85
+   },
+   {
+    "chain": "E",
+    "residue": 28,
+    "phi": -75.48,
+    "psi": 144.56
+   },
+   {
+    "chain": "E",
+    "residue": 29,
+    "phi": -64.46,
+    "psi": -166.4
+   },
+   {
+    "chain": "E",
+    "residue": 30,
+    "phi": -100.08,
+    "psi": 113.36
+   },
+   {
+    "chain": "E",
+    "residue": 31,
+    "phi": -97.36,
+    "psi": 135.28
+   },
+   {
+    "chain": "E",
+    "residue": 32,
+    "phi": -151.74,
+    "psi": -174.73
+   },
+   {
+    "chain": "E",
+    "residue": 33,
+    "phi": 61.5,
+    "psi": 5.66
+   },
+   {
+    "chain": "E",
+    "residue": 34,
+    "phi": -74.86,
+    "psi": 126.62
+   },
+   {
+    "chain": "E",
+    "residue": 35,
+    "phi": -162.14,
+    "psi": 151.11
+   },
+   {
+    "chain": "E",
+    "residue": 36,
+    "phi": -157.04,
+    "psi": 165.22
+   },
+   {
+    "chain": "E",
+    "residue": 37,
+    "phi": 55.61,
+    "psi": 67.08
+   },
+   {
+    "chain": "E",
+    "residue": 38,
+    "phi": 143.88,
+    "psi": -172.48
+   },
+   {
+    "chain": "E",
+    "residue": 39,
+    "phi": -126.29,
+    "psi": 156.78
+   },
+   {
+    "chain": "F",
+    "residue": 2,
+    "phi": -76.63,
+    "psi": 129.0
+   },
+   {
+    "chain": "F",
+    "residue": 3,
+    "phi": -118.33,
+    "psi": 106.81
+   },
+   {
+    "chain": "F",
+    "residue": 4,
+    "phi": -70.67,
+    "psi": 172.57
+   },
+   {
+    "chain": "F",
+    "residue": 5,
+    "phi": -69.0,
+    "psi": 132.66
+   },
+   {
+    "chain": "F",
+    "residue": 6,
+    "phi": -98.31,
+    "psi": 128.69
+   },
+   {
+    "chain": "F",
+    "residue": 7,
+    "phi": -74.1,
+    "psi": 139.54
+   },
+   {
+    "chain": "F",
+    "residue": 8,
+    "phi": -163.6,
+    "psi": -168.33
+   },
+   {
+    "chain": "F",
+    "residue": 9,
+    "phi": 105.7,
+    "psi": 44.84
+   },
+   {
+    "chain": "F",
+    "residue": 10,
+    "phi": -63.67,
+    "psi": 133.72
+   },
+   {
+    "chain": "F",
+    "residue": 11,
+    "phi": -90.89,
+    "psi": 152.24
+   },
+   {
+    "chain": "F",
+    "residue": 12,
+    "phi": -153.92,
+    "psi": 127.19
+   },
+   {
+    "chain": "F",
+    "residue": 13,
+    "phi": -135.53,
+    "psi": 145.93
+   },
+   {
+    "chain": "F",
+    "residue": 14,
+    "phi": -163.94,
+    "psi": 97.26
+   },
+   {
+    "chain": "F",
+    "residue": 15,
+    "phi": -101.68,
+    "psi": -173.96
+   },
+   {
+    "chain": "F",
+    "residue": 16,
+    "phi": -169.5,
+    "psi": 94.71
+   },
+   {
+    "chain": "F",
+    "residue": 17,
+    "phi": -122.16,
+    "psi": 156.84
+   },
+   {
+    "chain": "F",
+    "residue": 18,
+    "phi": -113.94,
+    "psi": 124.35
+   },
+   {
+    "chain": "F",
+    "residue": 19,
+    "phi": -124.72,
+    "psi": 121.69
+   },
+   {
+    "chain": "F",
+    "residue": 20,
+    "phi": 54.41,
+    "psi": 74.08
+   },
+   {
+    "chain": "F",
+    "residue": 21,
+    "phi": -78.4,
+    "psi": -78.42
+   },
+   {
+    "chain": "F",
+    "residue": 22,
+    "phi": -113.19,
+    "psi": 101.39
+   },
+   {
+    "chain": "F",
+    "residue": 23,
+    "phi": -158.08,
+    "psi": 140.52
+   },
+   {
+    "chain": "F",
+    "residue": 24,
+    "phi": -58.61,
+    "psi": 168.61
+   },
+   {
+    "chain": "F",
+    "residue": 25,
+    "phi": -122.71,
+    "psi": 48.07
+   },
+   {
+    "chain": "F",
+    "residue": 26,
+    "phi": -62.24,
+    "psi": -167.63
+   },
+   {
+    "chain": "F",
+    "residue": 27,
+    "phi": -70.16,
+    "psi": 77.54
+   },
+   {
+    "chain": "F",
+    "residue": 28,
+    "phi": -75.49,
+    "psi": 144.18
+   },
+   {
+    "chain": "F",
+    "residue": 29,
+    "phi": -64.14,
+    "psi": -166.58
+   },
+   {
+    "chain": "F",
+    "residue": 30,
+    "phi": -99.72,
+    "psi": 113.69
+   },
+   {
+    "chain": "F",
+    "residue": 31,
+    "phi": -97.85,
+    "psi": 135.22
+   },
+   {
+    "chain": "F",
+    "residue": 32,
+    "phi": -151.65,
+    "psi": -174.43
+   },
+   {
+    "chain": "F",
+    "residue": 33,
+    "phi": 61.11,
+    "psi": 6.0
+   },
+   {
+    "chain": "F",
+    "residue": 34,
+    "phi": -75.43,
+    "psi": 127.28
+   },
+   {
+    "chain": "F",
+    "residue": 35,
+    "phi": -163.18,
+    "psi": 152.02
+   },
+   {
+    "chain": "F",
+    "residue": 36,
+    "phi": -157.21,
+    "psi": 165.69
+   },
+   {
+    "chain": "F",
+    "residue": 37,
+    "phi": 55.34,
+    "psi": 67.41
+   },
+   {
+    "chain": "F",
+    "residue": 38,
+    "phi": 143.33,
+    "psi": -172.33
+   },
+   {
+    "chain": "F",
+    "residue": 39,
+    "phi": -126.39,
+    "psi": 157.01
+   },
+   {
+    "chain": "G",
+    "residue": 2,
+    "phi": -76.54,
+    "psi": 130.3
+   },
+   {
+    "chain": "G",
+    "residue": 3,
+    "phi": -118.22,
+    "psi": 108.54
+   },
+   {
+    "chain": "G",
+    "residue": 4,
+    "phi": -70.69,
+    "psi": 170.41
+   },
+   {
+    "chain": "G",
+    "residue": 5,
+    "phi": -67.53,
+    "psi": 132.17
+   },
+   {
+    "chain": "G",
+    "residue": 6,
+    "phi": -98.27,
+    "psi": 129.92
+   },
+   {
+    "chain": "G",
+    "residue": 7,
+    "phi": -75.92,
+    "psi": 135.73
+   },
+   {
+    "chain": "G",
+    "residue": 8,
+    "phi": -160.11,
+    "psi": -166.23
+   },
+   {
+    "chain": "G",
+    "residue": 9,
+    "phi": 104.42,
+    "psi": 45.51
+   },
+   {
+    "chain": "G",
+    "residue": 10,
+    "phi": -64.59,
+    "psi": 133.43
+   },
+   {
+    "chain": "G",
+    "residue": 11,
+    "phi": -90.97,
+    "psi": 151.76
+   },
+   {
+    "chain": "G",
+    "residue": 12,
+    "phi": -154.82,
+    "psi": 127.53
+   },
+   {
+    "chain": "G",
+    "residue": 13,
+    "phi": -135.23,
+    "psi": 147.11
+   },
+   {
+    "chain": "G",
+    "residue": 14,
+    "phi": -165.22,
+    "psi": 97.63
+   },
+   {
+    "chain": "G",
+    "residue": 15,
+    "phi": -102.06,
+    "psi": -173.81
+   },
+   {
+    "chain": "G",
+    "residue": 16,
+    "phi": -170.32,
+    "psi": 94.37
+   },
+   {
+    "chain": "G",
+    "residue": 17,
+    "phi": -121.86,
+    "psi": 155.94
+   },
+   {
+    "chain": "G",
+    "residue": 18,
+    "phi": -113.63,
+    "psi": 124.53
+   },
+   {
+    "chain": "G",
+    "residue": 19,
+    "phi": -125.13,
+    "psi": 121.76
+   },
+   {
+    "chain": "G",
+    "residue": 20,
+    "phi": 54.4,
+    "psi": 73.43
+   },
+   {
+    "chain": "G",
+    "residue": 21,
+    "phi": -77.49,
+    "psi": -77.86
+   },
+   {
+    "chain": "G",
+    "residue": 22,
+    "phi": -113.59,
+    "psi": 101.61
+   },
+   {
+    "chain": "G",
+    "residue": 23,
+    "phi": -158.25,
+    "psi": 141.65
+   },
+   {
+    "chain": "G",
+    "residue": 24,
+    "phi": -60.23,
+    "psi": 167.12
+   },
+   {
+    "chain": "G",
+    "residue": 25,
+    "phi": -120.71,
+    "psi": 48.51
+   },
+   {
+    "chain": "G",
+    "residue": 26,
+    "phi": -62.93,
+    "psi": -167.73
+   },
+   {
+    "chain": "G",
+    "residue": 27,
+    "phi": -70.28,
+    "psi": 77.2
+   },
+   {
+    "chain": "G",
+    "residue": 28,
+    "phi": -74.29,
+    "psi": 144.23
+   },
+   {
+    "chain": "G",
+    "residue": 29,
+    "phi": -64.56,
+    "psi": -164.98
+   },
+   {
+    "chain": "G",
+    "residue": 30,
+    "phi": -100.03,
+    "psi": 113.48
+   },
+   {
+    "chain": "G",
+    "residue": 31,
+    "phi": -98.33,
+    "psi": 135.51
+   },
+   {
+    "chain": "G",
+    "residue": 32,
+    "phi": -152.27,
+    "psi": -174.32
+   },
+   {
+    "chain": "G",
+    "residue": 33,
+    "phi": 62.06,
+    "psi": 5.63
+   },
+   {
+    "chain": "G",
+    "residue": 34,
+    "phi": -75.71,
+    "psi": 125.46
+   },
+   {
+    "chain": "G",
+    "residue": 35,
+    "phi": -161.04,
+    "psi": 152.91
+   },
+   {
+    "chain": "G",
+    "residue": 36,
+    "phi": -157.8,
+    "psi": 164.28
+   },
+   {
+    "chain": "G",
+    "residue": 37,
+    "phi": 55.42,
+    "psi": 67.63
+   },
+   {
+    "chain": "G",
+    "residue": 38,
+    "phi": 143.89,
+    "psi": -171.64
+   },
+   {
+    "chain": "G",
+    "residue": 39,
+    "phi": -127.04,
+    "psi": 157.22
+   },
+   {
+    "chain": "H",
+    "residue": 2,
+    "phi": -76.78,
+    "psi": 129.45
+   },
+   {
+    "chain": "H",
+    "residue": 3,
+    "phi": -117.38,
+    "psi": 108.79
+   },
+   {
+    "chain": "H",
+    "residue": 4,
+    "phi": -70.97,
+    "psi": 170.74
+   },
+   {
+    "chain": "H",
+    "residue": 5,
+    "phi": -67.7,
+    "psi": 131.72
+   },
+   {
+    "chain": "H",
+    "residue": 6,
+    "phi": -98.09,
+    "psi": 129.5
+   },
+   {
+    "chain": "H",
+    "residue": 7,
+    "phi": -75.42,
+    "psi": 136.18
+   },
+   {
+    "chain": "H",
+    "residue": 8,
+    "phi": -160.39,
+    "psi": -166.52
+   },
+   {
+    "chain": "H",
+    "residue": 9,
+    "phi": 104.27,
+    "psi": 46.16
+   },
+   {
+    "chain": "H",
+    "residue": 10,
+    "phi": -65.46,
+    "psi": 133.73
+   },
+   {
+    "chain": "H",
+    "residue": 11,
+    "phi": -91.2,
+    "psi": 151.63
+   },
+   {
+    "chain": "H",
+    "residue": 12,
+    "phi": -154.52,
+    "psi": 127.66
+   },
+   {
+    "chain": "H",
+    "residue": 13,
+    "phi": -135.25,
+    "psi": 147.0
+   },
+   {
+    "chain": "H",
+    "residue": 14,
+    "phi": -165.22,
+    "psi": 97.33
+   },
+   {
+    "chain": "H",
+    "residue": 15,
+    "phi": -101.64,
+    "psi": -173.77
+   },
+   {
+    "chain": "H",
+    "residue": 16,
+    "phi": -170.31,
+    "psi": 94.22
+   },
+   {
+    "chain": "H",
+    "residue": 17,
+    "phi": -121.81,
+    "psi": 155.66
+   },
+   {
+    "chain": "H",
+    "residue": 18,
+    "phi": -113.33,
+    "psi": 124.74
+   },
+   {
+    "chain": "H",
+    "residue": 19,
+    "phi": -125.4,
+    "psi": 121.06
+   },
+   {
+    "chain": "H",
+    "residue": 20,
+    "phi": 54.55,
+    "psi": 73.63
+   },
+   {
+    "chain": "H",
+    "residue": 21,
+    "phi": -77.33,
+    "psi": -77.98
+   },
+   {
+    "chain": "H",
+    "residue": 22,
+    "phi": -113.4,
+    "psi": 101.34
+   },
+   {
+    "chain": "H",
+    "residue": 23,
+    "phi": -157.7,
+    "psi": 141.87
+   },
+   {
+    "chain": "H",
+    "residue": 24,
+    "phi": -60.45,
+    "psi": 166.92
+   },
+   {
+    "chain": "H",
+    "residue": 25,
+    "phi": -120.6,
+    "psi": 49.36
+   },
+   {
+    "chain": "H",
+    "residue": 26,
+    "phi": -63.77,
+    "psi": -167.63
+   },
+   {
+    "chain": "H",
+    "residue": 27,
+    "phi": -70.2,
+    "psi": 77.38
+   },
+   {
+    "chain": "H",
+    "residue": 28,
+    "phi": -74.8,
+    "psi": 144.21
+   },
+   {
+    "chain": "H",
+    "residue": 29,
+    "phi": -64.83,
+    "psi": -165.42
+   },
+   {
+    "chain": "H",
+    "residue": 30,
+    "phi": -99.66,
+    "psi": 113.57
+   },
+   {
+    "chain": "H",
+    "residue": 31,
+    "phi": -98.06,
+    "psi": 135.65
+   },
+   {
+    "chain": "H",
+    "residue": 32,
+    "phi": -152.38,
+    "psi": -174.31
+   },
+   {
+    "chain": "H",
+    "residue": 33,
+    "phi": 62.05,
+    "psi": 5.92
+   },
+   {
+    "chain": "H",
+    "residue": 34,
+    "phi": -75.84,
+    "psi": 125.19
+   },
+   {
+    "chain": "H",
+    "residue": 35,
+    "phi": -160.76,
+    "psi": 152.79
+   },
+   {
+    "chain": "H",
+    "residue": 36,
+    "phi": -157.8,
+    "psi": 164.17
+   },
+   {
+    "chain": "H",
+    "residue": 37,
+    "phi": 55.54,
+    "psi": 67.81
+   },
+   {
+    "chain": "H",
+    "residue": 38,
+    "phi": 143.55,
+    "psi": -171.59
+   },
+   {
+    "chain": "H",
+    "residue": 39,
+    "phi": -126.99,
+    "psi": 157.71
+   },
+   {
+    "chain": "I",
+    "residue": 2,
+    "phi": -76.19,
+    "psi": 129.82
+   },
+   {
+    "chain": "I",
+    "residue": 3,
+    "phi": -117.81,
+    "psi": 108.63
+   },
+   {
+    "chain": "I",
+    "residue": 4,
+    "phi": -70.74,
+    "psi": 171.15
+   },
+   {
+    "chain": "I",
+    "residue": 5,
+    "phi": -68.18,
+    "psi": 131.72
+   },
+   {
+    "chain": "I",
+    "residue": 6,
+    "phi": -97.89,
+    "psi": 129.56
+   },
+   {
+    "chain": "I",
+    "residue": 7,
+    "phi": -75.48,
+    "psi": 135.98
+   },
+   {
+    "chain": "I",
+    "residue": 8,
+    "phi": -160.41,
+    "psi": -166.63
+   },
+   {
+    "chain": "I",
+    "residue": 9,
+    "phi": 104.37,
+    "psi": 45.97
+   },
+   {
+    "chain": "I",
+    "residue": 10,
+    "phi": -65.28,
+    "psi": 133.48
+   },
+   {
+    "chain": "I",
+    "residue": 11,
+    "phi": -90.93,
+    "psi": 151.71
+   },
+   {
+    "chain": "I",
+    "residue": 12,
+    "phi": -154.72,
+    "psi": 127.55
+   },
+   {
+    "chain": "I",
+    "residue": 13,
+    "phi": -135.22,
+    "psi": 146.84
+   },
+   {
+    "chain": "I",
+    "residue": 14,
+    "phi": -165.05,
+    "psi": 97.41
+   },
+   {
+    "chain": "I",
+    "residue": 15,
+    "phi": -101.82,
+    "psi": -173.71
+   },
+   {
+    "chain": "I",
+    "residue": 16,
+    "phi": -170.36,
+    "psi": 94.02
+   },
+   {
+    "chain": "I",
+    "residue": 17,
+    "phi": -121.62,
+    "psi": 155.86
+   },
+   {
+    "chain": "I",
+    "residue": 18,
+    "phi": -113.53,
+    "psi": 125.09
+   },
+   {
+    "chain": "I",
+    "residue": 19,
+    "phi": -125.73,
+    "psi": 121.41
+   },
+   {
+    "chain": "I",
+    "residue": 20,
+    "phi": 54.46,
+    "psi": 73.3
+   },
+   {
+    "chain": "I",
+    "residue": 21,
+    "phi": -77.15,
+    "psi": -77.92
+   },
+   {
+    "chain": "I",
+    "residue": 22,
+    "phi": -113.4,
+    "psi": 101.54
+   },
+   {
+    "chain": "I",
+    "residue": 23,
+    "phi": -157.91,
+    "psi": 141.59
+   },
+   {
+    "chain": "I",
+    "residue": 24,
+    "phi": -60.26,
+    "psi": 167.27
+   },
+   {
+    "chain": "I",
+    "residue": 25,
+    "phi": -120.89,
+    "psi": 49.3
+   },
+   {
+    "chain": "I",
+    "residue": 26,
+    "phi": -63.75,
+    "psi": -167.65
+   },
+   {
+    "chain": "I",
+    "residue": 27,
+    "phi": -70.21,
+    "psi": 77.27
+   },
+   {
+    "chain": "I",
+    "residue": 28,
+    "phi": -74.66,
+    "psi": 143.92
+   },
+   {
+    "chain": "I",
+    "residue": 29,
+    "phi": -64.44,
+    "psi": -165.8
+   },
+   {
+    "chain": "I",
+    "residue": 30,
+    "phi": -99.26,
+    "psi": 113.7
+   },
+   {
+    "chain": "I",
+    "residue": 31,
+    "phi": -98.5,
+    "psi": 135.49
+   },
+   {
+    "chain": "I",
+    "residue": 32,
+    "phi": -152.36,
+    "psi": -174.3
+   },
+   {
+    "chain": "I",
+    "residue": 33,
+    "phi": 62.04,
+    "psi": 5.84
+   },
+   {
+    "chain": "I",
+    "residue": 34,
+    "phi": -75.82,
+    "psi": 125.42
+   },
+   {
+    "chain": "I",
+    "residue": 35,
+    "phi": -160.88,
+    "psi": 152.59
+   },
+   {
+    "chain": "I",
+    "residue": 36,
+    "phi": -157.59,
+    "psi": 164.1
+   },
+   {
+    "chain": "I",
+    "residue": 37,
+    "phi": 55.57,
+    "psi": 67.91
+   },
+   {
+    "chain": "I",
+    "residue": 38,
+    "phi": 143.58,
+    "psi": -171.86
+   },
+   {
+    "chain": "I",
+    "residue": 39,
+    "phi": -126.82,
+    "psi": 157.26
+   }
+  ],
+  "beta_box_fraction": 0.77661,
+  "dssp_strand_fraction": 0.16361,
+  "dssp_per_residue": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.05,
+   "4": 0.07222,
+   "5": 0.05,
+   "6": 0.05,
+   "7": 0.0,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.0,
+   "11": 0.05,
+   "12": 1.0,
+   "13": 0.81111,
+   "14": 0.01111,
+   "15": 0.1,
+   "16": 0.15,
+   "17": 0.06111,
+   "18": 0.66667,
+   "19": 0.35,
+   "20": 0.0,
+   "21": 0.0,
+   "22": 0.45,
+   "23": 0.4,
+   "24": 0.0,
+   "25": 0.0,
+   "26": 0.0,
+   "27": 0.0,
+   "28": 0.32222,
+   "29": 0.0,
+   "30": 0.05,
+   "31": 0.1,
+   "32": 0.35,
+   "33": 0.0,
+   "34": 0.35,
+   "35": 0.47222,
+   "36": 0.35,
+   "37": 0.0,
+   "38": 0.13889,
+   "39": 0.13889,
+   "40": 0.0
+  },
+  "cross_section": [
+   {
+    "chain": "D",
+    "residues": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "xy": [
+     [
+      47.95,
+      15.34
+     ],
+     [
+      45.49,
+      12.42
+     ],
+     [
+      41.8,
+      13.51
+     ],
+     [
+      39.19,
+      10.78
+     ],
+     [
+      35.56,
+      11.07
+     ],
+     [
+      33.45,
+      13.66
+     ],
+     [
+      29.83,
+      12.87
+     ],
+     [
+      27.18,
+      15.36
+     ],
+     [
+      23.74,
+      15.84
+     ],
+     [
+      21.75,
+      17.9
+     ],
+     [
+      17.95,
+      18.01
+     ],
+     [
+      15.85,
+      21.2
+     ],
+     [
+      12.05,
+      21.6
+     ],
+     [
+      9.51,
+      24.49
+     ],
+     [
+      6.07,
+      24.4
+     ],
+     [
+      2.94,
+      26.51
+     ],
+     [
+      -0.5,
+      25.09
+     ],
+     [
+      -4.22,
+      25.87
+     ],
+     [
+      -6.66,
+      22.93
+     ],
+     [
+      -10.47,
+      23.27
+     ],
+     [
+      -10.83,
+      27.08
+     ],
+     [
+      -14.55,
+      27.89
+     ],
+     [
+      -16.58,
+      24.66
+     ],
+     [
+      -19.66,
+      23.07
+     ],
+     [
+      -18.89,
+      19.91
+     ],
+     [
+      -21.55,
+      17.5
+     ],
+     [
+      -21.1,
+      13.73
+     ],
+     [
+      -17.69,
+      13.74
+     ],
+     [
+      -16.15,
+      10.4
+     ],
+     [
+      -12.84,
+      9.12
+     ],
+     [
+      -9.78,
+      10.92
+     ],
+     [
+      -6.34,
+      9.36
+     ],
+     [
+      -2.84,
+      8.82
+     ],
+     [
+      -2.65,
+      12.63
+     ],
+     [
+      0.87,
+      13.95
+     ],
+     [
+      3.14,
+      16.83
+     ],
+     [
+      6.42,
+      18.45
+     ],
+     [
+      8.6,
+      15.31
+     ],
+     [
+      8.8,
+      11.59
+     ],
+     [
+      7.12,
+      8.4
+     ]
+    ]
+   },
+   {
+    "chain": "E",
+    "residues": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "xy": [
+     [
+      -37.27,
+      33.82
+     ],
+     [
+      -33.52,
+      33.17
+     ],
+     [
+      -32.65,
+      29.41
+     ],
+     [
+      -28.96,
+      28.53
+     ],
+     [
+      -27.33,
+      25.28
+     ],
+     [
+      -28.61,
+      22.11
+     ],
+     [
+      -26.04,
+      19.38
+     ],
+     [
+      -26.89,
+      15.81
+     ],
+     [
+      -25.6,
+      12.66
+     ],
+     [
+      -26.36,
+      9.85
+     ],
+     [
+      -24.59,
+      6.5
+     ],
+     [
+      -26.29,
+      3.1
+     ],
+     [
+      -24.74,
+      -0.37
+     ],
+     [
+      -25.97,
+      -4.03
+     ],
+     [
+      -24.17,
+      -6.93
+     ],
+     [
+      -24.45,
+      -10.72
+     ],
+     [
+      -21.46,
+      -12.93
+     ],
+     [
+      -20.31,
+      -16.58
+     ],
+     [
+      -16.52,
+      -17.21
+     ],
+     [
+      -14.92,
+      -20.71
+     ],
+     [
+      -18.02,
+      -22.92
+     ],
+     [
+      -16.89,
+      -26.53
+     ],
+     [
+      -13.07,
+      -26.73
+     ],
+     [
+      -10.11,
+      -28.57
+     ],
+     [
+      -7.78,
+      -26.37
+     ],
+     [
+      -4.35,
+      -27.44
+     ],
+     [
+      -1.3,
+      -25.15
+     ],
+     [
+      -3.07,
+      -22.17
+     ],
+     [
+      -0.94,
+      -19.16
+     ],
+     [
+      -1.47,
+      -15.67
+     ],
+     [
+      -4.62,
+      -13.94
+     ],
+     [
+      -4.91,
+      -10.16
+     ],
+     [
+      -6.24,
+      -6.85
+     ],
+     [
+      -9.63,
+      -8.63
+     ],
+     [
+      -12.51,
+      -6.21
+     ],
+     [
+      -16.17,
+      -5.69
+     ],
+     [
+      -19.22,
+      -3.63
+     ],
+     [
+      -17.55,
+      -0.23
+     ],
+     [
+      -14.47,
+      1.87
+     ],
+     [
+      -10.84,
+      1.97
+     ]
+    ]
+   },
+   {
+    "chain": "F",
+    "residues": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "xy": [
+     [
+      -10.66,
+      -49.19
+     ],
+     [
+      -11.97,
+      -45.61
+     ],
+     [
+      -9.17,
+      -42.96
+     ],
+     [
+      -10.24,
+      -39.34
+     ],
+     [
+      -8.25,
+      -36.3
+     ],
+     [
+      -4.85,
+      -35.84
+     ],
+     [
+      -3.75,
+      -32.26
+     ],
+     [
+      -0.25,
+      -31.2
+     ],
+     [
+      1.83,
+      -28.48
+     ],
+     [
+      4.65,
+      -27.77
+     ],
+     [
+      6.67,
+      -24.55
+     ],
+     [
+      10.46,
+      -24.33
+     ],
+     [
+      12.69,
+      -21.24
+     ],
+     [
+      16.48,
+      -20.48
+     ],
+     [
+      18.08,
+      -17.45
+     ],
+     [
+      21.5,
+      -15.8
+     ],
+     [
+      21.9,
+      -12.09
+     ],
+     [
+      24.5,
+      -9.28
+     ],
+     [
+      23.16,
+      -5.69
+     ],
+     [
+      25.39,
+      -2.57
+     ],
+     [
+      28.87,
+      -4.15
+     ],
+     [
+      31.42,
+      -1.35
+     ],
+     [
+      29.68,
+      2.06
+     ],
+     [
+      29.81,
+      5.51
+     ],
+     [
+      26.74,
+      6.4
+     ],
+     [
+      25.96,
+      9.92
+     ],
+     [
+      22.46,
+      11.43
+     ],
+     [
+      20.75,
+      8.43
+     ],
+     [
+      17.06,
+      8.79
+     ],
+     [
+      14.31,
+      6.56
+     ],
+     [
+      14.37,
+      2.99
+     ],
+     [
+      11.25,
+      0.84
+     ],
+     [
+      9.04,
+      -1.94
+     ],
+     [
+      12.28,
+      -3.99
+     ],
+     [
+      11.65,
+      -7.71
+     ],
+     [
+      13.0,
+      -11.12
+     ],
+     [
+      12.74,
+      -14.8
+     ],
+     [
+      8.96,
+      -15.07
+     ],
+     [
+      5.61,
+      -13.43
+     ],
+     [
+      3.71,
+      -10.36
+     ]
+    ]
+   }
+  ],
+  "fold_contacts": [
+   [
+    15,
+    36
+   ],
+   [
+    15,
+    37
+   ],
+   [
+    17,
+    36
+   ],
+   [
+    18,
+    21
+   ],
+   [
+    19,
+    34
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    20,
+    28
+   ],
+   [
+    20,
+    31
+   ],
+   [
+    23,
+    28
+   ],
+   [
+    24,
+    28
+   ],
+   [
+    25,
+    28
+   ],
+   [
+    31,
+    34
+   ],
+   [
+    35,
+    38
+   ],
+   [
+    35,
+    39
+   ],
+   [
+    35,
+    40
+   ]
+  ]
+ },
+ "control": {
+  "models": 20,
+  "models_in_register": 20,
+  "verdict": "in register",
+  "hbond_share_in_register": {
+   "min": 0.82857,
+   "max": 1.0,
+   "mean": 0.90756
+  },
+  "model_1": {
+   "best_offset": 0,
+   "profile": {
+    "-6": {
+     "mean": 17.89431,
+     "median": 18.60848,
+     "n": 204
+    },
+    "-5": {
+     "mean": 15.46648,
+     "median": 15.66745,
+     "n": 210
+    },
+    "-4": {
+     "mean": 13.08879,
+     "median": 13.46154,
+     "n": 216
+    },
+    "-3": {
+     "mean": 10.69619,
+     "median": 10.83447,
+     "n": 222
+    },
+    "-2": {
+     "mean": 8.3394,
+     "median": 8.59213,
+     "n": 228
+    },
+    "-1": {
+     "mean": 6.35751,
+     "median": 6.32286,
+     "n": 234
+    },
+    "0": {
+     "mean": 5.165,
+     "median": 5.16523,
+     "n": 240
+    },
+    "1": {
+     "mean": 6.37827,
+     "median": 6.53503,
+     "n": 234
+    },
+    "2": {
+     "mean": 8.35105,
+     "median": 8.46569,
+     "n": 228
+    },
+    "3": {
+     "mean": 10.70094,
+     "median": 11.0942,
+     "n": 222
+    },
+    "4": {
+     "mean": 13.09667,
+     "median": 13.69817,
+     "n": 216
+    },
+    "5": {
+     "mean": 15.5022,
+     "median": 15.90433,
+     "n": 210
+    },
+    "6": {
+     "mean": 17.90786,
+     "median": 18.26771,
+     "n": 204
+    }
+   },
+   "mismatched": {
+    "matched_mean": 5.165,
+    "matched_n": 240,
+    "mismatched_mean": 26.06635,
+    "mismatched_min": 3.8799,
+    "mismatched_n": 9360
+   },
+   "hbond": {
+    "counts": {
+     "0": 93,
+     "1": 12
+    },
+    "total": 105,
+    "mode": 0,
+    "share_in_register": 0.88571
+   },
+   "in_register": true
+  },
+  "per_model": [
+   {
+    "model": 0,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.88571,
+    "in_register": true
+   },
+   {
+    "model": 1,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 1.0,
+    "in_register": true
+   },
+   {
+    "model": 2,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 1.0,
+    "in_register": true
+   },
+   {
+    "model": 3,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.88889,
+    "in_register": true
+   },
+   {
+    "model": 4,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.88462,
+    "in_register": true
+   },
+   {
+    "model": 5,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.88983,
+    "in_register": true
+   },
+   {
+    "model": 6,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.87069,
+    "in_register": true
+   },
+   {
+    "model": 7,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.89286,
+    "in_register": true
+   },
+   {
+    "model": 8,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.87273,
+    "in_register": true
+   },
+   {
+    "model": 9,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.89474,
+    "in_register": true
+   },
+   {
+    "model": 10,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.89474,
+    "in_register": true
+   },
+   {
+    "model": 11,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.86957,
+    "in_register": true
+   },
+   {
+    "model": 12,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.90164,
+    "in_register": true
+   },
+   {
+    "model": 13,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.93617,
+    "in_register": true
+   },
+   {
+    "model": 14,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.93684,
+    "in_register": true
+   },
+   {
+    "model": 15,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.94286,
+    "in_register": true
+   },
+   {
+    "model": 16,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.89216,
+    "in_register": true
+   },
+   {
+    "model": 17,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.82857,
+    "in_register": true
+   },
+   {
+    "model": 18,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 1.0,
+    "in_register": true
+   },
+   {
+    "model": 19,
+    "best_offset": 0,
+    "hbond_mode": 0,
+    "hbond_share_in_register": 0.86869,
+    "in_register": true
+   }
+  ]
+ }
+}

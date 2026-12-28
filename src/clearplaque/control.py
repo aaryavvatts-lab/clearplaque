@@ -90,7 +90,7 @@ def hbond_register(model: Model, pfs: list[Protofilament]) -> dict:
         "counts": {str(k): v for k, v in sorted(shifts.items())},
         "total": total,
         "mode": shifts.most_common(1)[0][0] if total else None,
-        "share_in_register": round(shifts[0] / total, 4) if total else None,
+        "share_in_register": shifts[0] / total if total else None,
     }
 
 
@@ -101,10 +101,8 @@ def _model_control(model: Model) -> dict:
     hb = hbond_register(model, pfs)
     return {
         "best_offset": best,
-        "profile": {str(k): {kk: round(vv, 3) if isinstance(vv, float) else vv
-                             for kk, vv in v.items()} for k, v in prof.items()},
-        "mismatched": {k: round(v, 3) if isinstance(v, float) else v
-                       for k, v in mismatched_pairs(model, pfs).items()},
+        "profile": {str(k): v for k, v in prof.items()},
+        "mismatched": mismatched_pairs(model, pfs),
         "hbond": hb,
         "in_register": best == 0 and hb["mode"] == 0,
     }
@@ -119,7 +117,7 @@ def control(fibril: Fibril) -> dict:
         "models_in_register": ok,
         "verdict": "in register" if ok == len(per_model) else "mixed",
         "hbond_share_in_register": {"min": min(shares), "max": max(shares),
-                                    "mean": round(float(np.mean(shares)), 4)},
+                                    "mean": float(np.mean(shares))},
         "model_1": per_model[0],
         "per_model": [{"model": m.index, "best_offset": r["best_offset"],
                        "hbond_mode": r["hbond"]["mode"],

@@ -172,10 +172,10 @@ def clasp(fibril: Fibril, entry: Entry) -> dict:
         types.append({
             "kind": kind,
             "relation": rel,
-            "mean_per_model": round(per_model_mean, 3),
+            "mean_per_model": per_model_mean,
             "models_with_it": sum(x > 0 for x in c),
-            "share": None if share is None else round(min(share, 1.0), 3),
-            "median_distance": round(float(np.median(dists[(kind, rel)])), 3),
+            "share": None if share is None else min(share, 1.0),
+            "median_distance": float(np.median(dists[(kind, rel)])),
         })
     types.sort(key=lambda t: (-t["mean_per_model"], t["kind"], t["relation"]))
 
@@ -189,11 +189,11 @@ def clasp(fibril: Fibril, entry: Entry) -> dict:
     if dk_models[0] is not None:
         pooled = {k: [v for r in dk_models if r for v in _clean(r[k])] for k in dk_models[0]}
         dk = {
-            "model_1": {k: [None if v is None else round(v, 3) for v in vals]
+            "model_1": {k: list(vals)
                         for k, vals in dk_models[0].items()},
-            "median": {k: round(float(np.median(v)), 3) if v else None for k, v in pooled.items()},
+            "median": {k: float(np.median(v)) if v else None for k, v in pooled.items()},
             "share_under_cutoff": {
-                k: round(float(np.mean(np.asarray(v) <= SALT_BRIDGE_CUTOFF)), 3) if v else None
+                k: float(np.mean(np.asarray(v) <= SALT_BRIDGE_CUTOFF)) if v else None
                 for k, v in pooled.items()
             },
         }
@@ -206,7 +206,7 @@ def clasp(fibril: Fibril, entry: Entry) -> dict:
         "d23_k28": dk,
         "model_1_bridges": [
             {"kind": b.kind, "relation": b.relation, "acid_chain": b.acid.chain,
-             "base_chain": b.base.chain, "distance": round(b.distance, 3),
+             "base_chain": b.base.chain, "distance": b.distance,
              "layer_step": b.layer_step}
             for b in per_model[0]
         ],

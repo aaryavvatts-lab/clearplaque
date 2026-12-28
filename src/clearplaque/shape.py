@@ -158,8 +158,8 @@ def fold_similarity(a: Model, b: Model) -> dict:
         "contacts_a": len(ca),
         "contacts_b": len(cb),
         "shared_contacts": len(ca & cb),
-        "contact_overlap": round(len(ca & cb) / len(union), 4) if union else None,
-        "rmsd": round(rmsd, 3),
+        "contact_overlap": len(ca & cb) / len(union) if union else None,
+        "rmsd": float(rmsd),
     }
 
 
@@ -193,9 +193,9 @@ def shape(fibril: Fibril) -> dict:
             {"chain": c.name, "residue": n, "phi": round(p, 2), "psi": round(s, 2)}
             for c in model.chains.values() for n, (p, s) in phi_psi(c).items()
         ],
-        "beta_box_fraction": round(box_hits / box_total, 4),
-        "dssp_strand_fraction": round(dssp_e / dssp_total, 4),
-        "dssp_per_residue": {n: round(float(np.mean(v)), 3)
+        "beta_box_fraction": box_hits / box_total,
+        "dssp_strand_fraction": dssp_e / dssp_total,
+        "dssp_per_residue": {n: float(np.mean(v))
                              for n, v in sorted(per_residue_e.items())},
         "cross_section": cross_section(model),
         "fold_contacts": sorted(fold_contacts(model, pfs[0])),
