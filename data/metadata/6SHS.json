@@ -1,0 +1,30 @@
+{
+  "pdb_id": "6SHS",
+  "title": "Abeta fibril (Morphology I)",
+  "method": "ELECTRON MICROSCOPY",
+  "resolution_angstrom": 4.4,
+  "models_deposited": 1,
+  "chains_deposited": 12,
+  "released": "2019-11-06",
+  "citation": {
+    "title": "Cryo-EM structure and polymorphism of A beta amyloid fibrils purified from Alzheimer's brain tissue.",
+    "authors": [
+      "Kollmer, M.",
+      "Close, W.",
+      "Funk, L.",
+      "Rasmussen, J.",
+      "Bsoul, A.",
+      "Schierhorn, A.",
+      "Schmidt, M.",
+      "Sigurdson, C.J.",
+      "Jucker, M.",
+      "Fandrich, M."
+    ],
+    "journal": "Nat Commun",
+    "year": 2019,
+    "volume": "10",
+    "first_page": "4760",
+    "doi": "10.1038/s41467-019-12683-8",
+    "pubmed": 31664019
+  }
+}

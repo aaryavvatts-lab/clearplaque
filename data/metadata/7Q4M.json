@@ -1,0 +1,40 @@
+{
+  "pdb_id": "7Q4M",
+  "title": "Type II beta-amyloid 42 Filaments from Human Brain",
+  "method": "ELECTRON MICROSCOPY",
+  "resolution_angstrom": 2.8,
+  "models_deposited": 1,
+  "chains_deposited": 10,
+  "released": "2021-11-24",
+  "citation": {
+    "title": "Cryo-EM structures of amyloid-beta 42 filaments from human brains.",
+    "authors": [
+      "Yang, Y.",
+      "Arseni, D.",
+      "Zhang, W.",
+      "Huang, M.",
+      "Lovestam, S.",
+      "Schweighauser, M.",
+      "Kotecha, A.",
+      "Murzin, A.G.",
+      "Peak-Chew, S.Y.",
+      "Macdonald, J.",
+      "Lavenir, I.",
+      "Garringer, H.J.",
+      "Gelpi, E.",
+      "Newell, K.L.",
+      "Kovacs, G.G.",
+      "Vidal, R.",
+      "Ghetti, B.",
+      "Ryskeldi-Falcon, B.",
+      "Scheres, S.H.W.",
+      "Goedert, M."
+    ],
+    "journal": "Science",
+    "year": 2022,
+    "volume": "375",
+    "first_page": "167",
+    "doi": "10.1126/science.abm7285",
+    "pubmed": 35025654
+  }
+}

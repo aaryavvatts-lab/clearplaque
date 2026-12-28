@@ -1,0 +1,31 @@
+{
+  "pdb_id": "5KK3",
+  "title": "Atomic Resolution Structure of Monomorphic AB42 Amyloid Fibrils",
+  "method": "SOLID-STATE NMR",
+  "resolution_angstrom": null,
+  "models_deposited": 10,
+  "chains_deposited": 18,
+  "released": "2016-07-13",
+  "citation": {
+    "title": "Atomic Resolution Structure of Monomorphic A beta 42 Amyloid Fibrils.",
+    "authors": [
+      "Colvin, M.T.",
+      "Silvers, R.",
+      "Ni, Q.Z.",
+      "Can, T.V.",
+      "Sergeyev, I.",
+      "Rosay, M.",
+      "Donovan, K.J.",
+      "Michael, B.",
+      "Wall, J.",
+      "Linse, S.",
+      "Griffin, R.G."
+    ],
+    "journal": "J Am Chem Soc",
+    "year": 2016,
+    "volume": "138",
+    "first_page": "9663",
+    "doi": "10.1021/jacs.6b05129",
+    "pubmed": 27355699
+  }
+}

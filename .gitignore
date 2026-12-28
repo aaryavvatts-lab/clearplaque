@@ -1,0 +1,23 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# downloaded structures (fetched by `clearplaque fetch`, checked against data/manifest.json)
+data/structures/
+# editor and tool folders
+.claude/
+.cursor/
+.codex/
+.aider*
+AGENTS.md
+CLAUDE.md
+.DS_Store
+# website
+site/node_modules/
+site/.next/
+site/out/
+site/.vercel/
+.vercel/

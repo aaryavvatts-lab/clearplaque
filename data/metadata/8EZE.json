@@ -1,0 +1,24 @@
+{
+  "pdb_id": "8EZE",
+  "title": "Brain-derived 42-residue amyloid-beta fibril type B",
+  "method": "ELECTRON MICROSCOPY",
+  "resolution_angstrom": 2.76,
+  "models_deposited": 9,
+  "chains_deposited": 8,
+  "released": "2023-03-22",
+  "citation": {
+    "title": "Structures of brain-derived 42-residue amyloid-beta fibril polymorphs with unusual molecular conformations and intermolecular interactions.",
+    "authors": [
+      "Lee, M.",
+      "Yau, W.M.",
+      "Louis, J.M.",
+      "Tycko, R."
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2023,
+    "volume": "120",
+    "first_page": "e2218831120",
+    "doi": "10.1073/pnas.2218831120",
+    "pubmed": 36893281
+  }
+}

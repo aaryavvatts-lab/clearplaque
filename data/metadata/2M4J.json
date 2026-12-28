@@ -1,0 +1,26 @@
+{
+  "pdb_id": "2M4J",
+  "title": "40-residue beta-amyloid fibril derived from Alzheimer's disease brain",
+  "method": "SOLID-STATE NMR",
+  "resolution_angstrom": null,
+  "models_deposited": 20,
+  "chains_deposited": 9,
+  "released": "2013-09-25",
+  "citation": {
+    "title": "Molecular Structure of beta-Amyloid Fibrils in Alzheimer's Disease Brain Tissue.",
+    "authors": [
+      "Lu, J.X.",
+      "Qiang, W.",
+      "Yau, W.M.",
+      "Schwieters, C.D.",
+      "Meredith, S.C.",
+      "Tycko, R."
+    ],
+    "journal": "Cell",
+    "year": 2013,
+    "volume": "154",
+    "first_page": "1257",
+    "doi": "10.1016/j.cell.2013.08.035",
+    "pubmed": 24034249
+  }
+}

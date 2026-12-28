@@ -1,0 +1,68 @@
+{
+  "2BEG": {
+    "file": "data/structures/2BEG.cif",
+    "url": "https://files.rcsb.org/download/2BEG.cif",
+    "sha256": "3ae202605c9857bf6f241f065c9a1372dd83d8ddfb57495aec2d8d38d2c8ee3a",
+    "bytes": 1691827
+  },
+  "2LMN": {
+    "file": "data/structures/2LMN.cif",
+    "url": "https://files.rcsb.org/download/2LMN.cif",
+    "sha256": "6140f0d21a0aee1d9b1c5ab0f85394843efe2b427db296ba7c3fa22abaaeb441",
+    "bytes": 5058091
+  },
+  "2M4J": {
+    "file": "data/structures/2M4J.cif",
+    "url": "https://files.rcsb.org/download/2M4J.cif",
+    "sha256": "569866739df1b026f3757a4b9e10f7cadaa9671b3529e19759b8c941d2579cd6",
+    "bytes": 9676266
+  },
+  "2MXU": {
+    "file": "data/structures/2MXU.cif",
+    "url": "https://files.rcsb.org/download/2MXU.cif",
+    "sha256": "4ff9d0fd93f46c54cda19b5f722cd59eb44f1638235c7e7bb0072f9f0ace138f",
+    "bytes": 5080745
+  },
+  "2NAO": {
+    "file": "data/structures/2NAO.cif",
+    "url": "https://files.rcsb.org/download/2NAO.cif",
+    "sha256": "03f4bfafad52de82d12b6e60be3f00519b56facee8599b1ad046f07a787ae6bc",
+    "bytes": 3285138
+  },
+  "5KK3": {
+    "file": "data/structures/5KK3.cif",
+    "url": "https://files.rcsb.org/download/5KK3.cif",
+    "sha256": "d52f1520380b88fe82b4e1d8f17d5cb72ffc41cc424664e9c5aa88cbf9bbc924",
+    "bytes": 7692573
+  },
+  "5OQV": {
+    "file": "data/structures/5OQV.cif",
+    "url": "https://files.rcsb.org/download/5OQV.cif",
+    "sha256": "9c0680ea637eff8cf83642287832a48f9e512ded1dcacdb9d8334f1a51ba27eb",
+    "bytes": 550588
+  },
+  "6SHS": {
+    "file": "data/structures/6SHS.cif",
+    "url": "https://files.rcsb.org/download/6SHS.cif",
+    "sha256": "ad0f9720d3ffe944364da3b1dc582107ec2d31f761dd4adfee4f90ab93431a71",
+    "bytes": 670728
+  },
+  "7Q4B": {
+    "file": "data/structures/7Q4B.cif",
+    "url": "https://files.rcsb.org/download/7Q4B.cif",
+    "sha256": "232752bc00bf77eae0542f9237e5ef4e8f953a3e9400f3baf482e99b22167a40",
+    "bytes": 306202
+  },
+  "7Q4M": {
+    "file": "data/structures/7Q4M.cif",
+    "url": "https://files.rcsb.org/download/7Q4M.cif",
+    "sha256": "ccdf3048ba4f0cb7db0844611d55479486e962b0fe1292dc9fa3d74f54a6a828",
+    "bytes": 276498
+  },
+  "8EZE": {
+    "file": "data/structures/8EZE.cif",
+    "url": "https://files.rcsb.org/download/8EZE.cif",
+    "sha256": "7591ede2018b8440c6f77e13f2d6b49a95bf3e462500273dd7f35f505087918b",
+    "bytes": 3937831
+  }
+}

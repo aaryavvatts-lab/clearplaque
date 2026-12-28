@@ -1,0 +1,28 @@
+{
+  "pdb_id": "2BEG",
+  "title": "3D Structure of Alzheimer's Abeta(1-42) fibrils",
+  "method": "SOLUTION NMR",
+  "resolution_angstrom": null,
+  "models_deposited": 10,
+  "chains_deposited": 5,
+  "released": "2005-11-22",
+  "citation": {
+    "title": "3D structure of Alzheimer's amyloid-{beta}(1-42) fibrils.",
+    "authors": [
+      "Luhrs, T.",
+      "Ritter, C.",
+      "Adrian, M.",
+      "Riek-Loher, D.",
+      "Bohrmann, B.",
+      "Dobeli, H.",
+      "Schubert, D.",
+      "Riek, R."
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2005,
+    "volume": "102",
+    "first_page": "17342",
+    "doi": "10.1073/pnas.0506723102",
+    "pubmed": 16293696
+  }
+}

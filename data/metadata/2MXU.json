@@ -1,0 +1,28 @@
+{
+  "pdb_id": "2MXU",
+  "title": "42-Residue Beta Amyloid Fibril",
+  "method": "SOLID-STATE NMR",
+  "resolution_angstrom": null,
+  "models_deposited": 10,
+  "chains_deposited": 12,
+  "released": "2015-05-06",
+  "citation": {
+    "title": "A beta (1-42) fibril structure illuminates self-recognition and replication of amyloid in Alzheimer's disease.",
+    "authors": [
+      "Xiao, Y.",
+      "Ma, B.",
+      "McElheny, D.",
+      "Parthasarathy, S.",
+      "Long, F.",
+      "Hoshi, M.",
+      "Nussinov, R.",
+      "Ishii, Y."
+    ],
+    "journal": "Nat Struct Mol Biol",
+    "year": 2015,
+    "volume": "22",
+    "first_page": "499",
+    "doi": "10.1038/nsmb.2991",
+    "pubmed": 25938662
+  }
+}

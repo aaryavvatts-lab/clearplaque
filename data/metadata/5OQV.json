@@ -1,0 +1,32 @@
+{
+  "pdb_id": "5OQV",
+  "title": "Near-atomic resolution fibril structure of complete amyloid-beta(1-42) by cryo-EM",
+  "method": "ELECTRON MICROSCOPY",
+  "resolution_angstrom": 4.0,
+  "models_deposited": 1,
+  "chains_deposited": 9,
+  "released": "2017-09-13",
+  "citation": {
+    "title": "Fibril structure of amyloid-beta (1-42) by cryo-electron microscopy.",
+    "authors": [
+      "Gremer, L.",
+      "Scholzel, D.",
+      "Schenk, C.",
+      "Reinartz, E.",
+      "Labahn, J.",
+      "Ravelli, R.B.G.",
+      "Tusche, M.",
+      "Lopez-Iglesias, C.",
+      "Hoyer, W.",
+      "Heise, H.",
+      "Willbold, D.",
+      "Schroder, G.F."
+    ],
+    "journal": "Science",
+    "year": 2017,
+    "volume": "358",
+    "first_page": "116",
+    "doi": "10.1126/science.aao2825",
+    "pubmed": 28882996
+  }
+}

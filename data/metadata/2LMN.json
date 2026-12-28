@@ -1,0 +1,24 @@
+{
+  "pdb_id": "2LMN",
+  "title": "Structural Model for a 40-Residue Beta-Amyloid Fibril with Two-Fold Symmetry, Positive Stagger",
+  "method": "SOLID-STATE NMR",
+  "resolution_angstrom": null,
+  "models_deposited": 10,
+  "chains_deposited": 12,
+  "released": "2011-12-28",
+  "citation": {
+    "title": "Molecular structural basis for polymorphism in Alzheimer's beta-amyloid fibrils.",
+    "authors": [
+      "Paravastu, A.K.",
+      "Leapman, R.D.",
+      "Yau, W.M.",
+      "Tycko, R."
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2008,
+    "volume": "105",
+    "first_page": "18349",
+    "doi": "10.1073/pnas.0806270105",
+    "pubmed": 19015532
+  }
+}
