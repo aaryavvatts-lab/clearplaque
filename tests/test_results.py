@@ -35,3 +35,26 @@ def test_summary_agrees_with_per_structure_files():
         r = json.loads((RESULTS / f"{row['pdb_id']}.json").read_text())
         assert row["spacing_median"] == r["ladder"]["ensemble"]["pooled"]["median"]
         assert row["in_register"] == (r["control"]["verdict"] == "in register")
+
+
+@requires_results
+@pytest.mark.parametrize("pdb_id", ["2BEG", "6SHS", "2LMN"])
+def test_exported_results_are_up_to_date(pdb_id):
+    # Recompute from the structure file and compare with what the website reads, so a
+    # code change without a fresh `clearplaque run` fails here.
+    from clearplaque.export import _tidy, run_one
+    from clearplaque.structure import load_fibril
+
+    from .conftest import STRUCTURES
+
+    if not (STRUCTURES / f"{pdb_id}.cif").exists():
+        pytest.skip("structures not downloaded")
+    fresh = json.loads(
+        json.dumps(_tidy(run_one(load_fibril(STRUCTURES / f"{pdb_id}.cif", pdb_id))))
+    )
+    stored = json.loads((RESULTS / f"{pdb_id}.json").read_text())
+    for project in ("meet", "ladder", "clasp", "control"):
+        assert fresh[project] == stored[project], (pdb_id, project)
+    # The drawing direction is set across the whole panel, so leave it out here.
+    for key in ("beta_box_fraction", "dssp_strand_fraction", "middle_chain_beta", "fold_contacts"):
+        assert fresh["shape"][key] == stored["shape"][key], (pdb_id, key)

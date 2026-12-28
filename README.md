@@ -55,7 +55,7 @@ pip install -e ".[dev]"
 clearplaque fetch      # downloads the 11 structures from the RCSB PDB and checks them
 clearplaque run        # runs all five projects and writes results/
 clearplaque figures    # draws the figures in figures/
-pytest                 # 167 tests, including an exact match to the original numbers
+pytest                 # 170 tests, including an exact match to the original numbers
 ```
 
 Every project also has a notebook you can open in Google Colab with no setup.
