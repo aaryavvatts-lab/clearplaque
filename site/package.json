@@ -10,7 +10,7 @@
     "prebuild": "node scripts/sync-data.mjs",
     "predev": "node scripts/sync-data.mjs",
     "sync": "node scripts/sync-data.mjs",
-    "postbuild": "node scripts/tidy-build.mjs"
+    "postinstall": "node scripts/tidy-deps.mjs"
   },
   "dependencies": {
     "3dmol": "^3.0.0",
