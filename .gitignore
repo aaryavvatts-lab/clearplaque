@@ -7,13 +7,7 @@ __pycache__/
 .ipynb_checkpoints/
 # downloaded structures (fetched by `clearplaque fetch`, checked against data/manifest.json)
 data/structures/
-# editor and tool folders
-.claude/
-.cursor/
-.codex/
-.aider*
-AGENTS.md
-CLAUDE.md
+# system files
 .DS_Store
 # website
 site/node_modules/

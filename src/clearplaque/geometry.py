@@ -37,23 +37,41 @@ def dihedral(p0: np.ndarray, p1: np.ndarray, p2: np.ndarray, p3: np.ndarray) -> 
     return math.degrees(math.atan2(y, x))
 
 
-def kabsch_rmsd(a: np.ndarray, b: np.ndarray) -> float:
-    """Root-mean-square deviation after the best rigid rotation and shift of ``b`` onto ``a``.
+def kabsch_transform(a: np.ndarray, b: np.ndarray):
+    """The best rigid motion of ``b`` onto ``a`` (no mirroring).
 
-    Mirror images are not allowed, so two folds that are reflections of each other stay apart.
+    Returns ``move``, a function that applies that motion to any (N, 3) array.
     """
     a = np.asarray(a, dtype=float)
     b = np.asarray(b, dtype=float)
     if a.shape != b.shape or a.ndim != 2 or a.shape[1] != 3:
-        raise ValueError("kabsch_rmsd needs two (N, 3) arrays of the same shape")
-    ac = a - a.mean(axis=0)
-    bc = b - b.mean(axis=0)
-    h = bc.T @ ac
+        raise ValueError("kabsch needs two (N, 3) arrays of the same shape")
+    a0, b0 = a.mean(axis=0), b.mean(axis=0)
+    h = (b - b0).T @ (a - a0)
     u, _, vt = np.linalg.svd(h)
     d = np.sign(np.linalg.det(vt.T @ u.T))
-    fix = np.diag([1.0, 1.0, d])
-    rot = vt.T @ fix @ u.T
-    diff = ac - bc @ rot.T
+    rot = vt.T @ np.diag([1.0, 1.0, d]) @ u.T
+
+    def move(x: np.ndarray) -> np.ndarray:
+        return (np.asarray(x, dtype=float) - b0) @ rot.T + a0
+
+    return move
+
+
+def kabsch_fit(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """``b`` moved onto ``a`` by the best rigid rotation and shift (no mirroring)."""
+    return kabsch_transform(a, b)(b)
+
+
+def kabsch_rmsd(a: np.ndarray, b: np.ndarray) -> float:
+    """Root-mean-square deviation after the best rigid rotation and shift of ``b`` onto ``a``.
+
+    Only rotations are allowed, never reflections. Note that a nearly flat set of points
+    (one fibril layer's Calpha atoms, say) can be flipped over by a rotation, so for flat
+    input this cannot tell a shape from its mirror image; add out-of-plane atoms for that.
+    """
+    a = np.asarray(a, dtype=float)
+    diff = a - kabsch_fit(a, b)
     return float(np.sqrt((diff**2).sum() / len(a)))
 
 

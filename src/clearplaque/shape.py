@@ -9,15 +9,24 @@ Two questions about each molecule's shape:
      It runs on all the molecules at once, because the sheet's hydrogen bonds run between
      layers.
 2. How does the layer fold? Each layer is viewed straight down the fibril's long axis, and
-   folds are compared two ways:
+   folds are compared two ways (both over the residues the two structures share):
    * Packing contacts: which pairs of residues touch (any heavy atoms within
      ``CONTACT_CUTOFF``). Many fibrils are staggered - one strand of a molecule packs
      against a strand of the molecule above it - so contacts are counted between a middle
      layer and the layers right next to it as well as inside it. Two folds are then
-     compared by the share of contacts they have in common (Jaccard index, 0 to 1),
-     using only residues both structures contain. No superposition is needed.
-   * RMSD: how far apart one molecule's Calpha atoms sit from another's after the best
-     rigid overlay, again over shared residues.
+     compared by the share of contacts they have in common (Jaccard index, 0 to 1).
+     No superposition is needed. Contacts cannot tell a fold from its mirror image.
+   * RMSD after the best rigid overlay of two stacked layers, using each residue's Calpha
+     and Cbeta atoms. A single layer is nearly flat, so on its own its Calpha trace looks
+     the same from both ends of the fibril. The Cbeta atoms show which way each side chain
+     points, and the second layer fixes which face is up, so the overlay can tell a fold
+     from its mirror image. Either layer may play "lower", whichever fits better, because
+     a fibril has no top or bottom in the file.
+
+The cross-sections are all drawn looking down the axis from a matching end. 2BEG is drawn
+from the end its first chain sits at. Every other structure is then turned to match its
+closest relative (by RMSD, joining them one at a time from 2BEG), so folds that agree are
+drawn the same way round.
 """
 
 from __future__ import annotations
@@ -27,7 +36,7 @@ from itertools import combinations
 import numpy as np
 
 from clearplaque.geometry import dihedral, kabsch_rmsd, perpendicular_basis
-from clearplaque.ladder import protofilament_axis
+from clearplaque.ladder import fibril_axis
 from clearplaque.stacks import Protofilament, find_protofilaments
 from clearplaque.structure import Chain, Fibril, Model
 
@@ -69,8 +78,7 @@ def dssp_model(model: Model) -> dict[str, dict[int, str]]:
             index.append(n)
             owners.append((chain.name, n))
     # Residue numbers restart for each chain, which pydssp reads as a chain break.
-    ss = pydssp.assign(np.array(coords, dtype=float), out_type="c3",
-                       residue_index=np.array(index))
+    ss = pydssp.assign(np.array(coords, dtype=float), out_type="c3", residue_index=np.array(index))
     out: dict[str, dict[int, str]] = {name: {} for name in model.chains}
     for (name, n), letter in zip(owners, ss, strict=True):
         out[name][n] = str(letter)
@@ -81,15 +89,16 @@ def middle_layers(model: Model) -> list[str]:
     return [pf.chains[len(pf) // 2] for pf in find_protofilaments(model)]
 
 
-def cross_section(model: Model) -> list[dict]:
+def cross_section(model: Model, view: int = 1) -> list[dict]:
     """The middle layer of every protofilament, seen straight down the long axis.
 
-    Coordinates are centred on the whole cross-section and turned so its longest direction
-    lies along x. Only proper rotations are used, so the view keeps its handedness.
+    ``view`` picks the end of the fibril the reader looks from: +1 looks along the way the
+    first stack is listed, -1 from the other end (a mirror-image drawing). Coordinates are
+    centred on the whole cross-section and turned, by a proper rotation, so its longest
+    direction lies along x.
     """
     pfs = find_protofilaments(model)
-    stacked = [pf for pf in pfs if len(pf) > 1]
-    axis = protofilament_axis(model, stacked[0])
+    axis = view * fibril_axis(model, pfs)
     e1, e2 = perpendicular_basis(axis)
     layers = []
     for pf in pfs:
@@ -107,8 +116,7 @@ def cross_section(model: Model) -> list[dict]:
     out = []
     for name, nums, pts in layers:
         p = (pts - centre) @ rot
-        out.append({"chain": name, "residues": nums,
-                    "xy": [[round(float(x), 2), round(float(y), 2)] for x, y in p]})
+        out.append({"chain": name, "residues": nums, "xy": [[float(x), float(y)] for x, y in p]})
     return out
 
 
@@ -118,8 +126,9 @@ def _touch(a, b, cutoff: float) -> bool:
     return bool(np.min(np.linalg.norm(xa[:, None, :] - xb[None, :, :], axis=-1)) < cutoff)
 
 
-def fold_contacts(model: Model, pf: Protofilament,
-                  cutoff: float = CONTACT_CUTOFF) -> set[tuple[int, int]]:
+def fold_contacts(
+    model: Model, pf: Protofilament, cutoff: float = CONTACT_CUTOFF
+) -> set[tuple[int, int]]:
     """Residue pairs (i < j) that touch within the middle layer or across to a neighbour."""
     mid = len(pf) // 2
     layers = [model.chains[pf.chains[k]] for k in (mid - 1, mid, mid + 1) if 0 <= k < len(pf)]
@@ -128,8 +137,11 @@ def fold_contacts(model: Model, pf: Protofilament,
     for i, j in combinations(centre.nums, 2):
         if j - i < CONTACT_MIN_SEPARATION:
             continue
-        if any(i in a.residues and j in b.residues and _touch(a.residues[i], b.residues[j], cutoff)
-               for a in layers for b in layers):
+        if any(
+            i in a.residues and j in b.residues and _touch(a.residues[i], b.residues[j], cutoff)
+            for a in layers
+            for b in layers
+        ):
             found.add((i, j))
     return found
 
@@ -139,18 +151,57 @@ def _middle(model: Model) -> tuple[Protofilament, Chain]:
     return pf, model.chains[pf.chains[len(pf) // 2]]
 
 
+def _layer_pair(model: Model, step: int) -> tuple[Chain, Chain]:
+    """The middle layer of the first stack and its neighbour ``step`` (+1 or -1) along it."""
+    pf, mid = _middle(model)
+    return mid, model.chains[pf.chains[len(pf) // 2 + step]]
+
+
+def _overlay_atoms(layers: tuple[Chain, ...], ca_nums: list[int], cb_nums: list[int]) -> np.ndarray:
+    return np.array(
+        [c.atom(n, "CA") for c in layers for n in ca_nums]
+        + [c.atom(n, "CB") for c in layers for n in cb_nums]
+    )
+
+
+def fold_rmsd(a: Model, b: Model) -> tuple[float, int]:
+    """RMSD between two folds, and which way ``b`` runs relative to ``a``.
+
+    Overlays the middle layer and the next one up of ``a`` on the middle layer of ``b``
+    plus its neighbour on either side, and keeps the better fit. The second value is +1
+    when ``b``'s stack runs the same way as ``a``'s in the files, -1 when it runs the other
+    way.
+    """
+    la = _layer_pair(a, 1)
+    best: tuple[float, int] | None = None
+    for step in (1, -1):
+        lb = _layer_pair(b, step)
+        both = (*la, *lb)
+        ca_nums = [n for n in la[0].nums if all(c.atom(n, "CA") is not None for c in both)]
+        cb_nums = [n for n in ca_nums if all(c.atom(n, "CB") is not None for c in both)]
+        r = kabsch_rmsd(_overlay_atoms(la, ca_nums, cb_nums), _overlay_atoms(lb, ca_nums, cb_nums))
+        if best is None or r < best[0]:
+            best = (float(r), step)
+    assert best is not None
+    return best
+
+
 def fold_similarity(a: Model, b: Model) -> dict:
     """Compare the folds of two structures over the residues both contain."""
     pf_a, mol_a = _middle(a)
     pf_b, mol_b = _middle(b)
-    common = [n for n in mol_a.nums if n in mol_b.residues
-              and mol_a.atom(n, "CA") is not None and mol_b.atom(n, "CA") is not None]
+    common = [
+        n
+        for n in mol_a.nums
+        if n in mol_b.residues
+        and mol_a.atom(n, "CA") is not None
+        and mol_b.atom(n, "CA") is not None
+    ]
     keep = set(common)
     ca = {p for p in fold_contacts(a, pf_a) if p[0] in keep and p[1] in keep}
     cb = {p for p in fold_contacts(b, pf_b) if p[0] in keep and p[1] in keep}
     union = ca | cb
-    rmsd = kabsch_rmsd(np.array([mol_a.atom(n, "CA") for n in common]),
-                       np.array([mol_b.atom(n, "CA") for n in common]))
+    rmsd, direction = fold_rmsd(a, b)
     return {
         "common_residues": len(common),
         "first": common[0],
@@ -159,7 +210,8 @@ def fold_similarity(a: Model, b: Model) -> dict:
         "contacts_b": len(cb),
         "shared_contacts": len(ca & cb),
         "contact_overlap": len(ca & cb) / len(union) if union else None,
-        "rmsd": float(rmsd),
+        "rmsd": rmsd,
+        "direction": direction,
     }
 
 
@@ -171,12 +223,19 @@ def shape(fibril: Fibril) -> dict:
     dssp_e = dssp_total = 0
     per_residue_e: dict[int, list[int]] = {}
     for m in fibril.models:
+        has_angles = {}
         for chain in m.chains.values():
-            for phi, psi in phi_psi(chain).values():
+            angles = phi_psi(chain)
+            has_angles[chain.name] = set(angles)
+            for phi, psi in angles.values():
                 box_total += 1
                 box_hits += in_beta_box(phi, psi)
-        for chain_ss in dssp_model(m).values():
+        # DSSP is scored on the same residues as the angle test (both neighbours present),
+        # so the two shares have the same denominator.
+        for name, chain_ss in dssp_model(m).items():
             for n, letter in chain_ss.items():
+                if n not in has_angles[name]:
+                    continue
                 dssp_total += 1
                 dssp_e += letter == "E"
                 per_residue_e.setdefault(n, []).append(letter == "E")
@@ -190,13 +249,13 @@ def shape(fibril: Fibril) -> dict:
         "middle_chain_beta": middle_hits,
         "middle_chain_angles": len(angles),
         "ramachandran_model_1": [
-            {"chain": c.name, "residue": n, "phi": round(p, 2), "psi": round(s, 2)}
-            for c in model.chains.values() for n, (p, s) in phi_psi(c).items()
+            {"chain": c.name, "residue": n, "phi": p, "psi": s}
+            for c in model.chains.values()
+            for n, (p, s) in phi_psi(c).items()
         ],
         "beta_box_fraction": box_hits / box_total,
         "dssp_strand_fraction": dssp_e / dssp_total,
-        "dssp_per_residue": {n: float(np.mean(v))
-                             for n, v in sorted(per_residue_e.items())},
+        "dssp_per_residue": {n: float(np.mean(v)) for n, v in sorted(per_residue_e.items())},
         "cross_section": cross_section(model),
         "fold_contacts": sorted(fold_contacts(model, pfs[0])),
     }
@@ -205,6 +264,29 @@ def shape(fibril: Fibril) -> dict:
 def similarity_matrix(fibrils: dict[str, Fibril]) -> dict:
     """Pairwise fold comparison using model 1 of each structure."""
     ids = list(fibrils)
-    pairs = {f"{a}|{b}": fold_similarity(fibrils[a].first, fibrils[b].first)
-             for a, b in combinations(ids, 2)}
+    pairs = {
+        f"{a}|{b}": fold_similarity(fibrils[a].first, fibrils[b].first)
+        for a, b in combinations(ids, 2)
+    }
     return {"ids": ids, "pairs": pairs}
+
+
+def view_directions(similarity: dict, start: str) -> dict[str, int]:
+    """Which end of each fibril to draw its cross-section from (+1 or -1).
+
+    ``start`` is drawn from +1. The others join one at a time, always the structure with
+    the closest fold to one already placed (a minimum spanning tree on RMSD), and take the
+    view that matches that relative.
+    """
+
+    def pair(a: str, b: str) -> dict:
+        return similarity["pairs"].get(f"{a}|{b}") or similarity["pairs"][f"{b}|{a}"]
+
+    view = {start: 1}
+    while len(view) < len(similarity["ids"]):
+        placed, new = min(
+            ((p, q) for p in view for q in similarity["ids"] if q not in view),
+            key=lambda t: (pair(*t)["rmsd"], t[1]),
+        )
+        view[new] = view[placed] * pair(placed, new)["direction"]
+    return {i: view[i] for i in similarity["ids"]}

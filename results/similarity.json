@@ -21,7 +21,8 @@
    "contacts_b": 17,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 12.7779
+   "rmsd": 13.09636,
+   "direction": 1
   },
   "2BEG|5KK3": {
    "common_residues": 26,
@@ -31,7 +32,8 @@
    "contacts_b": 20,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 12.35874
+   "rmsd": 12.72904,
+   "direction": 1
   },
   "2BEG|2NAO": {
    "common_residues": 26,
@@ -41,7 +43,8 @@
    "contacts_b": 17,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 12.52392
+   "rmsd": 13.08145,
+   "direction": -1
   },
   "2BEG|5OQV": {
    "common_residues": 26,
@@ -51,7 +54,8 @@
    "contacts_b": 14,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 12.89511
+   "rmsd": 13.16994,
+   "direction": 1
   },
   "2BEG|2LMN": {
    "common_residues": 24,
@@ -61,7 +65,8 @@
    "contacts_b": 13,
    "shared_contacts": 2,
    "contact_overlap": 0.09091,
-   "rmsd": 6.68955
+   "rmsd": 7.34128,
+   "direction": -1
   },
   "2BEG|7Q4B": {
    "common_residues": 26,
@@ -71,7 +76,8 @@
    "contacts_b": 19,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 10.90911
+   "rmsd": 11.3006,
+   "direction": 1
   },
   "2BEG|7Q4M": {
    "common_residues": 26,
@@ -81,7 +87,8 @@
    "contacts_b": 18,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 11.78368
+   "rmsd": 12.17153,
+   "direction": 1
   },
   "2BEG|6SHS": {
    "common_residues": 24,
@@ -91,7 +98,8 @@
    "contacts_b": 3,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 13.68144
+   "rmsd": 13.97016,
+   "direction": -1
   },
   "2BEG|8EZE": {
    "common_residues": 26,
@@ -101,7 +109,8 @@
    "contacts_b": 6,
    "shared_contacts": 1,
    "contact_overlap": 0.0625,
-   "rmsd": 13.33909
+   "rmsd": 13.85138,
+   "direction": -1
   },
   "2BEG|2M4J": {
    "common_residues": 24,
@@ -111,7 +120,8 @@
    "contacts_b": 13,
    "shared_contacts": 3,
    "contact_overlap": 0.14286,
-   "rmsd": 6.18602
+   "rmsd": 6.53572,
+   "direction": -1
   },
   "2MXU|5KK3": {
    "common_residues": 32,
@@ -121,7 +131,8 @@
    "contacts_b": 23,
    "shared_contacts": 13,
    "contact_overlap": 0.46429,
-   "rmsd": 4.79413
+   "rmsd": 4.80178,
+   "direction": 1
   },
   "2MXU|2NAO": {
    "common_residues": 32,
@@ -131,7 +142,8 @@
    "contacts_b": 19,
    "shared_contacts": 13,
    "contact_overlap": 0.54167,
-   "rmsd": 4.5308
+   "rmsd": 5.07447,
+   "direction": -1
   },
   "2MXU|5OQV": {
    "common_residues": 32,
@@ -141,7 +153,8 @@
    "contacts_b": 14,
    "shared_contacts": 7,
    "contact_overlap": 0.28,
-   "rmsd": 3.0488
+   "rmsd": 3.86913,
+   "direction": 1
   },
   "2MXU|2LMN": {
    "common_residues": 30,
@@ -151,7 +164,8 @@
    "contacts_b": 13,
    "shared_contacts": 3,
    "contact_overlap": 0.125,
-   "rmsd": 7.68269
+   "rmsd": 8.37,
+   "direction": -1
   },
   "2MXU|7Q4B": {
    "common_residues": 32,
@@ -161,7 +175,8 @@
    "contacts_b": 20,
    "shared_contacts": 5,
    "contact_overlap": 0.15152,
-   "rmsd": 4.25314
+   "rmsd": 4.6528,
+   "direction": 1
   },
   "2MXU|7Q4M": {
    "common_residues": 31,
@@ -171,7 +186,8 @@
    "contacts_b": 21,
    "shared_contacts": 6,
    "contact_overlap": 0.18182,
-   "rmsd": 3.29039
+   "rmsd": 3.83632,
+   "direction": 1
   },
   "2MXU|6SHS": {
    "common_residues": 30,
@@ -181,7 +197,8 @@
    "contacts_b": 5,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 16.74008
+   "rmsd": 16.95671,
+   "direction": -1
   },
   "2MXU|8EZE": {
    "common_residues": 32,
@@ -191,7 +208,8 @@
    "contacts_b": 6,
    "shared_contacts": 3,
    "contact_overlap": 0.14286,
-   "rmsd": 10.06249
+   "rmsd": 10.21278,
+   "direction": -1
   },
   "2MXU|2M4J": {
    "common_residues": 30,
@@ -201,7 +219,8 @@
    "contacts_b": 15,
    "shared_contacts": 1,
    "contact_overlap": 0.03571,
-   "rmsd": 7.35327
+   "rmsd": 7.45946,
+   "direction": -1
   },
   "5KK3|2NAO": {
    "common_residues": 32,
@@ -211,7 +230,8 @@
    "contacts_b": 19,
    "shared_contacts": 17,
    "contact_overlap": 0.68,
-   "rmsd": 2.2662
+   "rmsd": 2.84838,
+   "direction": -1
   },
   "5KK3|5OQV": {
    "common_residues": 32,
@@ -221,7 +241,8 @@
    "contacts_b": 14,
    "shared_contacts": 4,
    "contact_overlap": 0.12121,
-   "rmsd": 5.91788
+   "rmsd": 6.00018,
+   "direction": 1
   },
   "5KK3|2LMN": {
    "common_residues": 30,
@@ -231,7 +252,8 @@
    "contacts_b": 13,
    "shared_contacts": 3,
    "contact_overlap": 0.10714,
-   "rmsd": 8.778
+   "rmsd": 9.24318,
+   "direction": -1
   },
   "5KK3|7Q4B": {
    "common_residues": 32,
@@ -241,7 +263,8 @@
    "contacts_b": 20,
    "shared_contacts": 5,
    "contact_overlap": 0.13158,
-   "rmsd": 4.25435
+   "rmsd": 4.69419,
+   "direction": 1
   },
   "5KK3|7Q4M": {
    "common_residues": 31,
@@ -251,7 +274,8 @@
    "contacts_b": 21,
    "shared_contacts": 4,
    "contact_overlap": 0.10256,
-   "rmsd": 4.49175
+   "rmsd": 4.94624,
+   "direction": 1
   },
   "5KK3|6SHS": {
    "common_residues": 30,
@@ -261,7 +285,8 @@
    "contacts_b": 5,
    "shared_contacts": 1,
    "contact_overlap": 0.04545,
-   "rmsd": 15.60452
+   "rmsd": 16.19269,
+   "direction": -1
   },
   "5KK3|8EZE": {
    "common_residues": 32,
@@ -271,7 +296,8 @@
    "contacts_b": 6,
    "shared_contacts": 2,
    "contact_overlap": 0.07407,
-   "rmsd": 10.38803
+   "rmsd": 10.77042,
+   "direction": -1
   },
   "5KK3|2M4J": {
    "common_residues": 30,
@@ -281,7 +307,8 @@
    "contacts_b": 15,
    "shared_contacts": 1,
    "contact_overlap": 0.03125,
-   "rmsd": 9.0756
+   "rmsd": 8.87623,
+   "direction": -1
   },
   "2NAO|5OQV": {
    "common_residues": 42,
@@ -291,7 +318,8 @@
    "contacts_b": 22,
    "shared_contacts": 5,
    "contact_overlap": 0.12195,
-   "rmsd": 13.79715
+   "rmsd": 13.91499,
+   "direction": -1
   },
   "2NAO|2LMN": {
    "common_residues": 32,
@@ -301,7 +329,8 @@
    "contacts_b": 13,
    "shared_contacts": 3,
    "contact_overlap": 0.11111,
-   "rmsd": 10.36548
+   "rmsd": 10.6177,
+   "direction": 1
   },
   "2NAO|7Q4B": {
    "common_residues": 34,
@@ -311,7 +340,8 @@
    "contacts_b": 20,
    "shared_contacts": 3,
    "contact_overlap": 0.07895,
-   "rmsd": 6.82453
+   "rmsd": 6.64641,
+   "direction": -1
   },
   "2NAO|7Q4M": {
    "common_residues": 31,
@@ -321,7 +351,8 @@
    "contacts_b": 21,
    "shared_contacts": 5,
    "contact_overlap": 0.14286,
-   "rmsd": 3.98007
+   "rmsd": 4.62068,
+   "direction": -1
   },
   "2NAO|6SHS": {
    "common_residues": 40,
@@ -331,7 +362,8 @@
    "contacts_b": 13,
    "shared_contacts": 2,
    "contact_overlap": 0.06452,
-   "rmsd": 16.98061
+   "rmsd": 17.57718,
+   "direction": 1
   },
   "2NAO|8EZE": {
    "common_residues": 42,
@@ -341,7 +373,8 @@
    "contacts_b": 8,
    "shared_contacts": 2,
    "contact_overlap": 0.06667,
-   "rmsd": 14.03442
+   "rmsd": 14.65497,
+   "direction": 1
   },
   "2NAO|2M4J": {
    "common_residues": 40,
@@ -351,7 +384,8 @@
    "contacts_b": 15,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 13.45686
+   "rmsd": 13.54417,
+   "direction": 1
   },
   "5OQV|2LMN": {
    "common_residues": 32,
@@ -361,7 +395,8 @@
    "contacts_b": 13,
    "shared_contacts": 1,
    "contact_overlap": 0.04167,
-   "rmsd": 7.67747
+   "rmsd": 8.45369,
+   "direction": -1
   },
   "5OQV|7Q4B": {
    "common_residues": 34,
@@ -371,7 +406,8 @@
    "contacts_b": 20,
    "shared_contacts": 7,
    "contact_overlap": 0.25926,
-   "rmsd": 6.41685
+   "rmsd": 6.4761,
+   "direction": 1
   },
   "5OQV|7Q4M": {
    "common_residues": 31,
@@ -381,7 +417,8 @@
    "contacts_b": 21,
    "shared_contacts": 8,
    "contact_overlap": 0.2963,
-   "rmsd": 3.23696
+   "rmsd": 3.71876,
+   "direction": 1
   },
   "5OQV|6SHS": {
    "common_residues": 40,
@@ -391,7 +428,8 @@
    "contacts_b": 13,
    "shared_contacts": 2,
    "contact_overlap": 0.06452,
-   "rmsd": 17.84799
+   "rmsd": 17.74709,
+   "direction": -1
   },
   "5OQV|8EZE": {
    "common_residues": 42,
@@ -401,7 +439,8 @@
    "contacts_b": 8,
    "shared_contacts": 2,
    "contact_overlap": 0.07143,
-   "rmsd": 11.05843
+   "rmsd": 11.09035,
+   "direction": -1
   },
   "5OQV|2M4J": {
    "common_residues": 40,
@@ -411,7 +450,8 @@
    "contacts_b": 15,
    "shared_contacts": 3,
    "contact_overlap": 0.09375,
-   "rmsd": 11.71013
+   "rmsd": 11.92099,
+   "direction": -1
   },
   "2LMN|7Q4B": {
    "common_residues": 32,
@@ -421,7 +461,8 @@
    "contacts_b": 17,
    "shared_contacts": 2,
    "contact_overlap": 0.07143,
-   "rmsd": 7.65516
+   "rmsd": 8.2791,
+   "direction": -1
   },
   "2LMN|7Q4M": {
    "common_residues": 29,
@@ -431,7 +472,8 @@
    "contacts_b": 18,
    "shared_contacts": 1,
    "contact_overlap": 0.03333,
-   "rmsd": 7.28339
+   "rmsd": 8.18439,
+   "direction": -1
   },
   "2LMN|6SHS": {
    "common_residues": 32,
@@ -441,7 +483,8 @@
    "contacts_b": 5,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 16.90479
+   "rmsd": 17.30724,
+   "direction": 1
   },
   "2LMN|8EZE": {
    "common_residues": 32,
@@ -451,7 +494,8 @@
    "contacts_b": 7,
    "shared_contacts": 3,
    "contact_overlap": 0.17647,
-   "rmsd": 9.99101
+   "rmsd": 10.7333,
+   "direction": 1
   },
   "2LMN|2M4J": {
    "common_residues": 32,
@@ -461,7 +505,8 @@
    "contacts_b": 15,
    "shared_contacts": 3,
    "contact_overlap": 0.12,
-   "rmsd": 6.02557
+   "rmsd": 6.00407,
+   "direction": 1
   },
   "7Q4B|7Q4M": {
    "common_residues": 31,
@@ -471,7 +516,8 @@
    "contacts_b": 21,
    "shared_contacts": 13,
    "contact_overlap": 0.46429,
-   "rmsd": 4.49572
+   "rmsd": 4.80143,
+   "direction": 1
   },
   "7Q4B|6SHS": {
    "common_residues": 32,
@@ -481,7 +527,8 @@
    "contacts_b": 5,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 14.02289
+   "rmsd": 14.27724,
+   "direction": -1
   },
   "7Q4B|8EZE": {
    "common_residues": 34,
@@ -491,7 +538,8 @@
    "contacts_b": 7,
    "shared_contacts": 3,
    "contact_overlap": 0.125,
-   "rmsd": 8.59758
+   "rmsd": 8.87552,
+   "direction": -1
   },
   "7Q4B|2M4J": {
    "common_residues": 32,
@@ -501,7 +549,8 @@
    "contacts_b": 15,
    "shared_contacts": 6,
    "contact_overlap": 0.23077,
-   "rmsd": 8.70641
+   "rmsd": 8.56525,
+   "direction": -1
   },
   "7Q4M|6SHS": {
    "common_residues": 29,
@@ -511,7 +560,8 @@
    "contacts_b": 4,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 17.45209
+   "rmsd": 17.82772,
+   "direction": -1
   },
   "7Q4M|8EZE": {
    "common_residues": 31,
@@ -521,7 +571,8 @@
    "contacts_b": 6,
    "shared_contacts": 3,
    "contact_overlap": 0.125,
-   "rmsd": 10.59947
+   "rmsd": 10.80492,
+   "direction": -1
   },
   "7Q4M|2M4J": {
    "common_residues": 29,
@@ -531,7 +582,8 @@
    "contacts_b": 15,
    "shared_contacts": 4,
    "contact_overlap": 0.13793,
-   "rmsd": 5.97784
+   "rmsd": 6.26646,
+   "direction": -1
   },
   "6SHS|8EZE": {
    "common_residues": 40,
@@ -541,7 +593,8 @@
    "contacts_b": 8,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 11.59316
+   "rmsd": 11.91614,
+   "direction": 1
   },
   "6SHS|2M4J": {
    "common_residues": 40,
@@ -551,7 +604,8 @@
    "contacts_b": 15,
    "shared_contacts": 0,
    "contact_overlap": 0.0,
-   "rmsd": 20.73308
+   "rmsd": 20.83049,
+   "direction": 1
   },
   "8EZE|2M4J": {
    "common_residues": 40,
@@ -561,7 +615,21 @@
    "contacts_b": 15,
    "shared_contacts": 2,
    "contact_overlap": 0.09524,
-   "rmsd": 13.52303
+   "rmsd": 13.56057,
+   "direction": 1
   }
+ },
+ "view": {
+  "2BEG": 1,
+  "2MXU": 1,
+  "5KK3": 1,
+  "2NAO": -1,
+  "5OQV": 1,
+  "2LMN": -1,
+  "7Q4B": 1,
+  "7Q4M": 1,
+  "6SHS": -1,
+  "8EZE": -1,
+  "2M4J": -1
  }
 }

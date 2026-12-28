@@ -1,13 +1,21 @@
 """Project 2 - Measure the ladder.
 
-Three independent ways to measure how far apart the layers sit:
+The measurement is the Calpha spacing: the distance between the same residue's Calpha
+atom on neighbouring layers (the number in the original post). Two companion numbers come
+from the same layers:
 
-1. Calpha spacing - distance between the same residue's Calpha atom on neighbouring
-   layers (the number in the original post).
-2. Hydrogen-bond length - distance from each backbone N on one layer to the C=O it bonds
-   with on the next layer (the bond that holds the ladder together).
-3. Rise along the axis - how far each residue moves along the fibril's long axis from one
-   layer to the next (median over residues, so loose ends cannot drag it).
+* Hydrogen-bond length - distance from each backbone N on one layer to the C=O it bonds
+  with on the next. It is a different quantity (about 2.8-3.7 Å, not 4.7), and it checks
+  that neighbouring layers really are hydrogen-bonded to each other.
+* Rise along the axis - the part of each Calpha step that runs along the fibril's long
+  axis (median over residues, so loose ends cannot drag it). It uses the same Calpha steps
+  as the spacing, so it is not a separate measurement; the gap between the two shows how
+  much the layers twist and slide sideways as they stack.
+
+The long axis is the fibril's, not one stack's: in a twisted fibril each stack winds round
+the axis, so its own path leans a few degrees. The steps of every stack in the model are
+averaged (pointing the same way) into one axis. With a single stack, the stack's own
+direction is used.
 
 Some residues - loops and loose ends - peel away from the stack. A residue counts as part
 of the ladder when its Calpha spacing is under ``LADDER_CUTOFF``; ideal stacked strands sit
@@ -28,8 +36,11 @@ LADDER_CUTOFF = 5.5  # Å
 
 
 def _common(a: Chain, b: Chain, atom: str = "CA") -> list[int]:
-    return [n for n in a.nums if n in b.residues and a.atom(n, atom) is not None
-            and b.atom(n, atom) is not None]
+    return [
+        n
+        for n in a.nums
+        if n in b.residues and a.atom(n, atom) is not None and b.atom(n, atom) is not None
+    ]
 
 
 def ca_spacings(model: Model, pfs: list[Protofilament]) -> list[dict]:
@@ -37,8 +48,10 @@ def ca_spacings(model: Model, pfs: list[Protofilament]) -> list[dict]:
     for pf in pfs:
         for lo_name, up_name in pf.layer_pairs:
             lo, up = model.chains[lo_name], model.chains[up_name]
-            d = {n: float(np.linalg.norm(lo.atom(n, "CA") - up.atom(n, "CA")))
-                 for n in _common(lo, up)}
+            d = {
+                n: float(np.linalg.norm(lo.atom(n, "CA") - up.atom(n, "CA")))
+                for n in _common(lo, up)
+            }
             out.append({"lower": lo_name, "upper": up_name, "distances": d})
     return out
 
@@ -78,26 +91,48 @@ def _centroid(chain: Chain, nums: list[int]) -> np.ndarray:
 
 
 def protofilament_axis(model: Model, pf: Protofilament) -> np.ndarray:
-    """Long axis of a stack: the average step from each layer's centre to the next."""
-    steps = []
+    """Direction of one stack: the average step from each layer's centre to the next."""
+    return unit(np.mean(_steps(model, pf), axis=0))
+
+
+def _steps(model: Model, pf: Protofilament) -> list[np.ndarray]:
+    out = []
     for lo_name, up_name in pf.layer_pairs:
         lo, up = model.chains[lo_name], model.chains[up_name]
         nums = _common(lo, up)
-        steps.append(_centroid(up, nums) - _centroid(lo, nums))
-    return unit(np.mean(steps, axis=0))
+        out.append(_centroid(up, nums) - _centroid(lo, nums))
+    return out
+
+
+def fibril_axis(model: Model, pfs: list[Protofilament]) -> np.ndarray:
+    """Long axis of the whole fibril, pointing the way the first stack is listed.
+
+    Every stack's layer-to-layer steps are averaged, each stack turned to point the same
+    way as the first. Stacks related by the fibril's symmetry lean in opposite directions,
+    so their lean cancels and the average lies along the true axis.
+    """
+    stacked = [pf for pf in pfs if len(pf) > 1]
+    ref = np.mean(_steps(model, stacked[0]), axis=0)
+    total = np.zeros(3)
+    for pf in stacked:
+        steps = _steps(model, pf)
+        sign = 1.0 if np.dot(np.mean(steps, axis=0), ref) >= 0 else -1.0
+        total += sign * np.sum(steps, axis=0)
+    return unit(total)
 
 
 def rises(model: Model, pfs: list[Protofilament]) -> list[float]:
     """For each pair of neighbouring layers, the median distance its residues move along
-    the stack's long axis."""
+    the fibril's long axis."""
     out = []
+    axis = fibril_axis(model, pfs)
     for pf in pfs:
         if len(pf) < 2:
             continue
-        axis = protofilament_axis(model, pf)
+        along = axis if np.dot(np.mean(_steps(model, pf), axis=0), axis) >= 0 else -axis
         for lo_name, up_name in pf.layer_pairs:
             lo, up = model.chains[lo_name], model.chains[up_name]
-            moves = [np.dot(up.atom(n, "CA") - lo.atom(n, "CA"), axis) for n in _common(lo, up)]
+            moves = [np.dot(up.atom(n, "CA") - lo.atom(n, "CA"), along) for n in _common(lo, up)]
             out.append(float(np.median(moves)))
     return out
 
@@ -154,15 +189,19 @@ def ladder(fibril: Fibril) -> dict:
     pooled = []
     for model in fibril.models:
         pooled.extend(
-            d for p in ca_spacings(model, find_protofilaments(model))
+            d
+            for p in ca_spacings(model, find_protofilaments(model))
             for d in p["distances"].values()
         )
     return {
         "pdb_id": fibril.pdb_id,
         "model_1": per_model[0],
         "pairs_model_1": [
-            {"lower": p["lower"], "upper": p["upper"],
-             "mean": float(np.mean(list(p["distances"].values())))}
+            {
+                "lower": p["lower"],
+                "upper": p["upper"],
+                "mean": float(np.mean(list(p["distances"].values()))),
+            }
             for p in first_pairs
         ],
         "profile": profile,

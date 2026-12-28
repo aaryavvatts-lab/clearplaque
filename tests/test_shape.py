@@ -7,10 +7,13 @@ from clearplaque.panel import IDS
 from clearplaque.shape import (
     cross_section,
     fold_contacts,
+    fold_rmsd,
     fold_similarity,
     in_beta_box,
     phi_psi,
     shape,
+    similarity_matrix,
+    view_directions,
 )
 from clearplaque.stacks import find_protofilaments
 from clearplaque.structure import Chain, Model, Residue
@@ -40,8 +43,13 @@ def ideal_strand(n=8, phi=-120.0, psi=130.0) -> Chain:
         nrm = np.cross(b - a, bc)
         nrm /= np.linalg.norm(nrm)
         m = np.array([bc, np.cross(nrm, bc), nrm]).T
-        d = np.array([-length * math.cos(ang), length * math.sin(ang) * math.cos(tor),
-                      length * math.sin(ang) * math.sin(tor)])
+        d = np.array(
+            [
+                -length * math.cos(ang),
+                length * math.sin(ang) * math.cos(tor),
+                length * math.sin(ang) * math.sin(tor),
+            ]
+        )
         return c + m @ d
 
     atoms = [np.array([0.0, 1.4, 0.0]), np.array([0.0, 0.0, 0.0]), np.array([1.5, 0.0, 0.0])]
@@ -56,8 +64,9 @@ def ideal_strand(n=8, phi=-120.0, psi=130.0) -> Chain:
         seq.append((n_at, ca, c))
     chain = Chain("A")
     for i, (a, b, d) in enumerate(seq, start=1):
-        chain.residues[i] = Residue(i, "ALA", {"N": a, "CA": b, "C": d,
-                                                "O": d + np.array([0.0, 0.0, 1.23])})
+        chain.residues[i] = Residue(
+            i, "ALA", {"N": a, "CA": b, "C": d, "O": d + np.array([0.0, 0.0, 1.23])}
+        )
     return chain
 
 
@@ -98,12 +107,85 @@ def test_identical_folds_are_identical():
 
 
 def test_cross_section_is_centred():
-    m = Model(0, {c.name: c for c in (flat_layer("A", 0.0), flat_layer("B", 4.8),
-                                       flat_layer("C", 9.6))})
+    m = Model(
+        0, {c.name: c for c in (flat_layer("A", 0.0), flat_layer("B", 4.8), flat_layer("C", 9.6))}
+    )
     xs = cross_section(m)
     pts = np.array(xs[0]["xy"])
     assert xs[0]["chain"] == "B"
     assert np.allclose(pts.mean(axis=0), 0.0, atol=0.01)
+
+
+def bent_stack(layers=3, mirror=False, reverse=False):
+    """Layers whose strand turns a corner, with a Cbeta on every residue.
+
+    Each Cbeta leans 0.8 Å up the stack, so the stack is chiral: its mirror image cannot
+    be rotated back onto it. ``reverse`` lists the same chains in the opposite order.
+    """
+    path = [(3.4 * i, 0.0) for i in range(6)] + [(17.0, 3.4 * i) for i in range(1, 7)]
+    chains = []
+    for k in range(layers):
+        res = {}
+        for i, (x, y) in enumerate(path, start=1):
+            side = 1.3 if i % 2 else -1.3
+            ca = np.array([x, y, 4.8 * k])
+            off = np.array([0.0, side, 0.8]) if i <= 6 else np.array([side, 0.0, 0.8])
+            atoms = {"CA": ca, "CB": ca + off}
+            if mirror:
+                atoms = {n: v * np.array([-1.0, 1.0, 1.0]) for n, v in atoms.items()}
+            res[i] = Residue(i, "ALA", atoms)
+        chains.append(Chain("ABCDE"[k], res))
+    if reverse:
+        chains = chains[::-1]
+    return Model(0, {c.name: c for c in chains})
+
+
+def _ladder_pfs(m):
+    from clearplaque.stacks import Protofilament
+
+    return [Protofilament(tuple(m.chains))]
+
+
+def test_fold_rmsd_sees_a_mirror_image(monkeypatch):
+    import clearplaque.shape as sh
+
+    monkeypatch.setattr(sh, "find_protofilaments", _ladder_pfs)
+    monkeypatch.setattr("clearplaque.ladder.find_protofilaments", _ladder_pfs, raising=False)
+    same, _ = fold_rmsd(bent_stack(), bent_stack())
+    mirrored, _ = fold_rmsd(bent_stack(), bent_stack(mirror=True))
+    assert same == pytest.approx(0.0, abs=1e-9)
+    assert mirrored > 0.5
+
+
+def test_fold_rmsd_reports_a_reversed_stack(monkeypatch):
+    import clearplaque.shape as sh
+
+    monkeypatch.setattr(sh, "find_protofilaments", _ladder_pfs)
+    rmsd, direction = fold_rmsd(bent_stack(), bent_stack(reverse=True))
+    assert rmsd == pytest.approx(0.0, abs=1e-9)
+    assert direction == -1
+
+
+def test_cross_section_does_not_depend_on_chain_order(monkeypatch):
+    import clearplaque.shape as sh
+
+    monkeypatch.setattr(sh, "find_protofilaments", _ladder_pfs)
+    a = cross_section(bent_stack(), 1)
+    b = cross_section(bent_stack(reverse=True), -1)
+    assert np.allclose(np.array(a[0]["xy"]), np.array(b[0]["xy"]), atol=1e-9)
+
+
+def test_view_directions_follow_the_closest_relative():
+    sim = {
+        "ids": ["X", "Y", "Z"],
+        "pairs": {
+            "X|Y": {"rmsd": 1.0, "direction": -1},
+            "X|Z": {"rmsd": 9.0, "direction": 1},
+            "Y|Z": {"rmsd": 2.0, "direction": -1},
+        },
+    }
+    # Y joins through X (flipped); Z joins through Y (flipped again).
+    assert view_directions(sim, "X") == {"X": 1, "Y": -1, "Z": 1}
 
 
 @requires_structures
@@ -119,8 +201,9 @@ def test_every_fibril_is_mostly_strand(pdb_id, fibril):
     r = shape(fibril(pdb_id))
     # Backbone angles are strand-like in every structure.
     assert r["beta_box_fraction"] > 0.55, pdb_id
-    # DSSP also needs good hydrogen-bond geometry, so it reads lower in stretched models.
-    assert 0.1 < r["dssp_strand_fraction"] <= r["beta_box_fraction"], pdb_id
+    # DSSP is scored on the same residues. It also needs good hydrogen-bond geometry, so
+    # it can read lower in stretched models, but never wildly apart from the angles.
+    assert 0.1 < r["dssp_strand_fraction"] < r["beta_box_fraction"] + 0.1, pdb_id
     assert all(len(layer["xy"]) == len(layer["residues"]) for layer in r["cross_section"])
 
 
@@ -147,6 +230,56 @@ def test_brain_type_i_and_ii_are_closer_to_each_other_than_to_2beg(fibril):
     i_beg = fold_similarity(fibril("7Q4B").first, fibril("2BEG").first)
     assert i_ii["contact_overlap"] > i_beg["contact_overlap"]
     assert i_ii["rmsd"] < i_beg["rmsd"]
+
+
+def _procrustes_2d(p, q, mirror=False):
+    p = p - p.mean(axis=0)
+    q = q - q.mean(axis=0)
+    if mirror:
+        q = q * np.array([-1.0, 1.0])
+    u, _, vt = np.linalg.svd(q.T @ p)
+    d = np.sign(np.linalg.det(u @ vt))
+    rot = u @ np.diag([1.0, d]) @ vt
+    return float(np.sqrt(((p - q @ rot) ** 2).sum(axis=1).mean()))
+
+
+@requires_structures
+def test_matching_folds_are_drawn_the_same_way_round(fibril):
+    ids = ("5KK3", "2NAO", "2MXU")
+    fibrils = {i: fibril(i) for i in ids}
+    view = view_directions(similarity_matrix(fibrils), "5KK3")
+    drawn = {}
+    for i in ids:
+        layer = cross_section(fibrils[i].first, view[i])[0]
+        drawn[i] = dict(zip(layer["residues"], map(np.array, layer["xy"]), strict=True))
+    for a, b in (("5KK3", "2NAO"), ("5KK3", "2MXU"), ("2MXU", "2NAO")):
+        common = sorted(set(drawn[a]) & set(drawn[b]))
+        p = np.array([drawn[a][n] for n in common])
+        q = np.array([drawn[b][n] for n in common])
+        assert _procrustes_2d(p, q) < _procrustes_2d(p, q, mirror=True), (a, b)
+
+
+@requires_structures
+def test_real_fold_is_far_from_its_own_mirror_image(fibril):
+
+    m = fibril("7Q4M").first
+    mirror = Model(
+        m.index,
+        {
+            name: Chain(
+                name,
+                {
+                    n: Residue(
+                        n, r.name, {k: v * np.array([-1.0, 1.0, 1.0]) for k, v in r.atoms.items()}
+                    )
+                    for n, r in c.residues.items()
+                },
+            )
+            for name, c in m.chains.items()
+        },
+    )
+    assert fold_rmsd(m, m)[0] == pytest.approx(0.0, abs=1e-6)
+    assert fold_rmsd(m, mirror)[0] > 1.0
 
 
 @requires_structures

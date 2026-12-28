@@ -60,12 +60,21 @@ def test_kabsch_rmsd_is_zero_for_rotated_copy():
     assert kabsch_rmsd(a, b) == pytest.approx(0.0, abs=1e-9)
 
 
-def test_kabsch_rmsd_ignores_mirror_images():
-    # A mirror image is not a rotation, so the best rotation cannot remove it.
+def test_kabsch_rmsd_keeps_a_3d_mirror_image_apart():
+    # A mirror image of a 3D shape is not a rotation, so the best rotation cannot remove it.
     rng = np.random.default_rng(3)
     a = rng.normal(size=(30, 3)) * 4
     b = a * np.array([1.0, 1.0, -1.0])
     assert kabsch_rmsd(a, b) > 0.5
+
+
+def test_kabsch_rmsd_cannot_see_the_mirror_of_a_flat_shape():
+    # A flat shape and its mirror image differ only by flipping it over, which is a
+    # rotation. This is why fold comparisons add out-of-plane atoms.
+    rng = np.random.default_rng(5)
+    a = np.c_[rng.normal(size=(30, 2)) * 6, np.zeros(30)]
+    b = a * np.array([-1.0, 1.0, 1.0])
+    assert kabsch_rmsd(a, b) == pytest.approx(0.0, abs=1e-9)
 
 
 def test_kabsch_rmsd_known_value():

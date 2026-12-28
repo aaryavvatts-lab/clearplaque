@@ -17,10 +17,11 @@ ways.
 2. **The original post's control.** Average the distance over every mismatched pair
    (residue *i* with any residue *j* ≠ *i* on the next layer). Then compare that with the
    matched pairs.
-3. **Hydrogen-bond register.** Read the residue numbers off every backbone hydrogen bond
-   between layers. In a parallel, in-register sheet the N of residue *i* bonds to the
-   C=O of residue *i − 1* on the next layer, so the shift is 0. This uses no distances
-   at all, so it is a fully independent check.
+3. **Hydrogen-bond register.** Find every backbone hydrogen bond between layers (N to
+   O under 3.5 Å, with the C=O pointing at the N), then read off the residue numbers.
+   In a parallel, in-register sheet the N of residue *i* bonds to the C=O of residue
+   *i − 1* on the next layer, so the shift is 0. It uses different atoms and a different
+   rule from the Cα profile, so the two check each other.
 
 ## Results
 
@@ -29,8 +30,9 @@ ways.
 - **2BEG, model 1:** mismatched pairs average **17.3 Å**, against 4.66 Å for matched
   pairs, the same as the original post. 99% of hydrogen bonds sit at shift 0.
 - **All 11 structures, in every model, are in register.** Every one has its lowest
-  point at offset 0, and in every one the hydrogen bonds agree.
-- One step out of register already costs 1.1 to 1.5 Å in every fibril.
+  point at offset 0, and in every one the hydrogen bonds agree: 88 to 100% of them sit
+  at shift 0, so the typical residue sits right on its twin.
+- One step out of register already costs 1.2 to 1.3 Å in model 1 of every fibril.
 
 The layers stack the same way everywhere. What changes between the lab and the brain is
 how each layer folds (Project 4) and what locks it (Project 3).

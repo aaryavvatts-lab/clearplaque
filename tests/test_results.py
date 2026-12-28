@@ -6,8 +6,9 @@ from pathlib import Path
 import pytest
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
-requires_results = pytest.mark.skipif(not (RESULTS / "2BEG.json").exists(),
-                                      reason="run `clearplaque run` first")
+requires_results = pytest.mark.skipif(
+    not (RESULTS / "2BEG.json").exists(), reason="run `clearplaque run` first"
+)
 
 
 @requires_results

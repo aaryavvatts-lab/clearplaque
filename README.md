@@ -19,10 +19,10 @@ Website: **https://clearplaque.vercel.app**
 
 | # | Project | Question | Main result |
 |---|---------|----------|-------------|
-| 1 | [Meet the fibril](projects/01-meet-the-fibril) | What is in the file? | 5 to 18 stacked molecules per structure; which residues are ordered |
+| 1 | [Meet the fibril](projects/01-meet-the-fibril) | What is in the file? | 5 to 18 stacked molecules per structure, and which residues each model pins down |
 | 2 | [Measure the ladder](projects/02-measure-the-ladder) | How far apart are the layers? | 4.70 to 5.12 Å (median), in every structure |
-| 3 | [Find the clasp](projects/03-find-the-clasp) | What locks each fibril together? | The D23–K28 clasp between layers is mostly a 2BEG feature |
-| 4 | [Check the shape](projects/04-check-the-shape) | How does each layer fold? | Brain folds are S-shaped, closest to newer lab folds, not to 2BEG |
+| 3 | [Find the clasp](projects/03-find-the-clasp) | What locks each fibril together? | No patient-brain fibril uses the D23–K28 clasp between layers |
+| 4 | [Check the shape](projects/04-check-the-shape) | How does each layer fold? | The brain Aβ42 folds are S-shaped and match newer lab folds, not 2BEG |
 | 5 | [Run the control](projects/05-run-the-control) | Is the stacking real, or chance? | All 11 stack in register: each molecule sits right on its twin |
 
 ## The structures
@@ -55,7 +55,7 @@ pip install -e ".[dev]"
 clearplaque fetch      # downloads the 11 structures from the RCSB PDB and checks them
 clearplaque run        # runs all five projects and writes results/
 clearplaque figures    # draws the figures in figures/
-pytest                 # 130 tests, including an exact match to the original numbers
+pytest                 # 167 tests, including an exact match to the original numbers
 ```
 
 Every project also has a notebook you can open in Google Colab with no setup.
@@ -66,7 +66,7 @@ Every project also has a notebook you can open in Google Colab with no setup.
 src/clearplaque/
   fetch.py      download from RCSB, check SHA-256 against data/manifest.json
   structure.py  read mmCIF files with gemmi
-  stacks.py     find the stacked layers from backbone hydrogen bonds
+  stacks.py     find the stacked layers from backbone N–O contacts
   meet.py       project 1
   ladder.py     project 2
   clasp.py      project 3
@@ -80,7 +80,7 @@ results/        every number on the website comes from here
 site/           the website
 ```
 
-Layers are found from the hydrogen bonds between molecules, not from the order chains are
+Layers are found from backbone contacts between molecules, not from the order chains are
 listed in a file. That matters for fibrils with two stacks side by side, where chain
 letters jump back and forth between the stacks.
 

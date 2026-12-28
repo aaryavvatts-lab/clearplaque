@@ -9,14 +9,17 @@ close? Three checks answer it:
    offset 0 and grows on either side.
 2. The original post's control. Average the distance over every mismatched pair (i on one
    layer, j != i on the next) and set it beside the matched pairs.
-3. Hydrogen-bond register. Every backbone N...O hydrogen bond between neighbouring layers
-   is read off directly, with no assumption about register. In a parallel in-register
-   sheet, N of residue i bonds to O of residue i - 1 on the next layer (and O of residue i
-   to N of i + 1), so ``acceptor - donor + 1`` is 0. Any other value means the layers are
-   shifted against each other by that many residues.
+3. Hydrogen-bond register. Every backbone hydrogen bond between neighbouring layers is
+   read off by residue number (see ``stacks.hydrogen_bonds`` for what counts as a bond).
+   In a parallel in-register sheet, N of residue i bonds to O of residue i - 1 on the
+   next layer, so the shift is 0. The shift is signed the same way as the offset profile:
+   +S means residue i + S of the upper layer sits over residue i of the lower one. Bonds
+   donated upward give ``acceptor - donor + 1`` and bonds donated downward give
+   ``donor - acceptor - 1``, so a shifted stack reads +S both ways.
 
 A model counts as in register when both the distance profile and the hydrogen bonds put
-the best match at offset 0.
+the best match at offset 0. Both are read at the median or the most common value, so they
+describe the typical residue, not every single one.
 """
 
 from __future__ import annotations
@@ -25,7 +28,7 @@ from collections import Counter
 
 import numpy as np
 
-from clearplaque.stacks import Protofilament, backbone_hbonds, find_protofilaments
+from clearplaque.stacks import Protofilament, find_protofilaments, hydrogen_bonds
 from clearplaque.structure import Chain, Fibril, Model
 
 MAX_OFFSET = 6
@@ -35,8 +38,9 @@ def _ca(chain: Chain, n: int):
     return chain.atom(n, "CA") if n in chain.residues else None
 
 
-def offset_profile(model: Model, pfs: list[Protofilament],
-                   max_offset: int = MAX_OFFSET) -> dict[int, dict]:
+def offset_profile(
+    model: Model, pfs: list[Protofilament], max_offset: int = MAX_OFFSET
+) -> dict[int, dict]:
     """Calpha distance from residue i on a layer to residue i + offset on the next one."""
     pooled: dict[int, list[float]] = {k: [] for k in range(-max_offset, max_offset + 1)}
     for pf in pfs:
@@ -52,7 +56,8 @@ def offset_profile(model: Model, pfs: list[Protofilament],
                         pooled[k].append(float(np.linalg.norm(a - b)))
     return {
         k: {"mean": float(np.mean(v)), "median": float(np.median(v)), "n": len(v)}
-        for k, v in pooled.items() if v
+        for k, v in pooled.items()
+        if v
     }
 
 
@@ -78,13 +83,20 @@ def mismatched_pairs(model: Model, pfs: list[Protofilament]) -> dict:
     }
 
 
+def register_shift(hb, lower: str) -> int:
+    """Signed register shift from one bond between a lower and an upper layer."""
+    if hb.donor_chain == lower:
+        return hb.acceptor_res - hb.donor_res + 1
+    return hb.donor_res - hb.acceptor_res - 1
+
+
 def hbond_register(model: Model, pfs: list[Protofilament]) -> dict:
     """Register shift read from every backbone hydrogen bond between neighbouring layers."""
     shifts = Counter()
     for pf in pfs:
         for lo_name, up_name in pf.layer_pairs:
-            for hb in backbone_hbonds(model.chains[lo_name], model.chains[up_name]):
-                shifts[hb.acceptor_res - hb.donor_res + 1] += 1
+            for hb in hydrogen_bonds(model.chains[lo_name], model.chains[up_name]):
+                shifts[register_shift(hb, lo_name)] += 1
     total = sum(shifts.values())
     return {
         "counts": {str(k): v for k, v in sorted(shifts.items())},
@@ -116,12 +128,20 @@ def control(fibril: Fibril) -> dict:
         "models": len(per_model),
         "models_in_register": ok,
         "verdict": "in register" if ok == len(per_model) else "mixed",
-        "hbond_share_in_register": {"min": min(shares), "max": max(shares),
-                                    "mean": float(np.mean(shares))},
+        "hbond_share_in_register": {
+            "min": min(shares),
+            "max": max(shares),
+            "mean": float(np.mean(shares)),
+        },
         "model_1": per_model[0],
-        "per_model": [{"model": m.index, "best_offset": r["best_offset"],
-                       "hbond_mode": r["hbond"]["mode"],
-                       "hbond_share_in_register": r["hbond"]["share_in_register"],
-                       "in_register": r["in_register"]}
-                      for m, r in zip(fibril.models, per_model, strict=True)],
+        "per_model": [
+            {
+                "model": m.index + 1,
+                "best_offset": r["best_offset"],
+                "hbond_mode": r["hbond"]["mode"],
+                "hbond_share_in_register": r["hbond"]["share_in_register"],
+                "in_register": r["in_register"],
+            }
+            for m, r in zip(fibril.models, per_model, strict=True)
+        ],
     }

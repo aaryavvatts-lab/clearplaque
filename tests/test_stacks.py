@@ -114,8 +114,10 @@ def test_2beg_stack_is_a_to_e(fibril):
 
 
 @requires_structures
-@pytest.mark.parametrize("pdb_id", ["2BEG", "5OQV", "2NAO", "5KK3", "2MXU", "2LMN",
-                                    "7Q4B", "7Q4M", "8EZE", "6SHS", "2M4J"])
+@pytest.mark.parametrize(
+    "pdb_id",
+    ["2BEG", "5OQV", "2NAO", "5KK3", "2MXU", "2LMN", "7Q4B", "7Q4M", "8EZE", "6SHS", "2M4J"],
+)
 def test_every_model_of_every_structure_splits_cleanly(pdb_id, fibril):
     f = fibril(pdb_id)
     layouts = {tuple(len(p) for p in find_protofilaments(m)) for m in f.models}

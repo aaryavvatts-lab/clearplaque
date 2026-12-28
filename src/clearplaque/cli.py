@@ -22,14 +22,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "fetch":
         from clearplaque.fetch import fetch
+
         fetch(args.ids, refresh_metadata=args.refresh_metadata)
     elif args.command == "run":
         from clearplaque.export import run_all
+
         s = run_all(args.ids)
         h = s["headline"]
         print(f"done: {h['structures']} structures, all in register: {h['all_in_register']}")
     elif args.command == "figures":
         from clearplaque.figures import draw_all
+
         draw_all()
     return 0
 

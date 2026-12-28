@@ -6,8 +6,8 @@ that sit side by side in different protofilaments share almost none of these bon
 
 So two chains count as neighbouring layers when they share at least
 ``STACK_MIN_HBONDS`` backbone N...O contacts closer than ``HBOND_MAX_DIST``. This test
-does not assume which residue lines up with which, so the register test in project 5
-stays independent of how the stacks were found.
+does not assume which residue lines up with which, so the register read-out in project 5
+does not decide which chains are neighbours.
 """
 
 from __future__ import annotations
@@ -20,7 +20,8 @@ import numpy as np
 from clearplaque.structure import Chain, Model
 
 HBOND_MAX_DIST = 3.5  # Å, backbone N to O; a standard cutoff for a hydrogen bond
-STACK_MIN_HBONDS = 6  # real neighbouring layers share 12-41 in this panel, other pairs 0-1
+STACK_MIN_HBONDS = 6  # neighbouring layers share 12-41 in this panel; other pairs at most 3
+HBOND_MIN_ANGLE = 120.0  # degrees, C=O...N; below this the N is not lined up with the C=O
 
 
 class StackError(ValueError):
@@ -55,14 +56,45 @@ def _one_way(donor: Chain, acceptor: Chain, max_dist: float) -> list[HBond]:
         return []
     d = np.linalg.norm(dx[:, None, :] - ax[None, :, :], axis=-1)
     hits = np.argwhere(d < max_dist)
-    return [
-        HBond(donor.name, dn[i], acceptor.name, an[j], float(d[i, j])) for i, j in hits
-    ]
+    return [HBond(donor.name, dn[i], acceptor.name, an[j], float(d[i, j])) for i, j in hits]
 
 
 def backbone_hbonds(a: Chain, b: Chain, max_dist: float = HBOND_MAX_DIST) -> list[HBond]:
-    """All backbone N...O contacts under ``max_dist`` between two different chains."""
+    """All backbone N...O contacts under ``max_dist`` between two different chains.
+
+    These are contacts, not checked bonds: a good test of which chains touch, but a single
+    N can sit close to two O atoms. ``hydrogen_bonds`` keeps only the real bonds.
+    """
     return _one_way(a, b, max_dist) + _one_way(b, a, max_dist)
+
+
+def _angle(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
+    u, v = a - b, c - b
+    cos = float(np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v)))
+    return float(np.degrees(np.arccos(np.clip(cos, -1.0, 1.0))))
+
+
+def hydrogen_bonds(
+    a: Chain, b: Chain, max_dist: float = HBOND_MAX_DIST, min_angle: float = HBOND_MIN_ANGLE
+) -> list[HBond]:
+    """Backbone hydrogen bonds between two chains.
+
+    Starts from the N...O contacts and keeps a contact only when the N sits roughly in line
+    with the C=O (angle C=O...N of at least ``min_angle``). An N-H can donate one bond, so
+    each N keeps only its closest qualifying O.
+    """
+    best: dict[tuple[str, int], HBond] = {}
+    chains = {a.name: a, b.name: b}
+    for hb in backbone_hbonds(a, b, max_dist):
+        acc = chains[hb.acceptor_chain].residues[hb.acceptor_res]
+        don = chains[hb.donor_chain].residues[hb.donor_res]
+        c = acc.atoms.get("C")
+        if c is None or _angle(c, acc.atoms["O"], don.atoms["N"]) < min_angle:
+            continue
+        key = (hb.donor_chain, hb.donor_res)
+        if key not in best or hb.distance < best[key].distance:
+            best[key] = hb
+    return sorted(best.values(), key=lambda h: (h.donor_chain, h.donor_res))
 
 
 @dataclass(frozen=True)
